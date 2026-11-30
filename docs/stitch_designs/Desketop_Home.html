@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface": "#f4f6f9", "background": "#f4f6f9", "surface-container-lowest": "#ffffff" }, "fontFamily": { "headline-xl": [ "Plus Jakarta Sans", "sans-serif" ], "headline-lg": [ "Plus Jakarta Sans", "sans-serif" ], "headline-md": [ "Plus Jakarta Sans", "sans-serif" ], "headline-sm": [ "Plus Jakarta Sans", "sans-serif" ], "body-lg": [ "Inter", "sans-serif" ], "body-md": [ "Inter", "sans-serif" ], "body-sm": [ "Inter", "sans-serif" ] } } } };</script></head><body class="bg-[#f4f6fa] font-['Inter'] text-slate-800 antialiased selection:bg-amber-400 selection:text-slate-900"><aside class="fixed left-0 top-0 h-full w-72 z-50 flex flex-col justify-between select-none shadow-2xl" style="background: linear-gradient(rgb(22, 27, 34) 0%, rgb(18, 22, 28) 100%); border-right: 1px solid rgb(40, 49, 62);"><div class="flex flex-col"><!-- Retro Industrial Header --><div class="h-16 px-4 flex items-center justify-between border-b" style="border-color: #242c38; background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%);"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded flex items-center justify-center shadow-inner relative overflow-hidden border" style="background: #1f2733; border-color: #3b4759;"><span class="material-symbols-outlined text-[20px] text-amber-400">warehouse</span><div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div></div><div class="flex flex-col"><div class="flex items-center gap-1.5"><span class="font-bold tracking-widest text-[14px] leading-none text-slate-100 font-['Plus_Jakarta_Sans']">GERSA</span><span class="text-[9px] font-mono px-1 py-0.2 rounded font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/30">WMS</span></div><span class="text-[10px] tracking-wider uppercase font-mono text-slate-400 font-medium mt-0.5">Logistics Console</span></div></div><button class="p-1.5 rounded transition-colors text-slate-400 hover:text-slate-100 hover:bg-[#202734] border border-transparent hover:border-[#333d4e]" title="Colapsar menú" type="button"><span class="material-symbols-outlined text-[18px]">menu_open</span></button></div><!-- Vintage Stamped Brass / Metal Location Plate --><div class="px-3.5 py-2.5"><div class="flex items-center justify-between px-2.5 py-1.5 rounded shadow-inner border text-[11px] font-mono tracking-tight" style="background: #1b212a; border-color: #2b3543;"><div class="flex items-center gap-2 min-w-0"><span class="w-2 h-2 rounded-full shrink-0 animate-pulse" style="background: #f59e0b; box-shadow: 0 0 6px #f59e0b;"></span><span class="truncate text-slate-300 font-semibold tracking-wide uppercase text-[10px]">Sede México Central</span></div><span class="text-[9px] font-bold text-slate-500 uppercase shrink-0">DIV-01</span></div></div><!-- Navigation Link Items with Industrial Control Styling --><nav class="flex flex-col gap-1 px-2.5 py-1"><a aria-current="page" class="flex items-center justify-between px-3 py-2 rounded text-[13px] font-semibold transition-all group" data-path="inventario" href="#" style="background: #232c3b; color: #fbbf24; border-left: 3px solid #f59e0b; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(0,0,0,0.3);"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[19px] text-amber-400">inventory_2</span><span class="tracking-tight font-medium">Inventario</span></div><span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">01</span></a><a class="flex items-center justify-between px-3 py-2 rounded text-[13px] text-slate-300 hover:text-white transition-all group hover:bg-[#1e2532] border-l-2 border-transparent hover:border-slate-500" data-path="ordenes-de-recibo" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-amber-400 transition-colors">move_to_inbox</span><span class="tracking-tight font-medium">Órdenes de recibo</span></div><span class="text-[10px] font-mono text-slate-500 group-hover:text-slate-400">02</span></a><a class="flex items-center justify-between px-3 py-2 rounded text-[13px] text-slate-300 hover:text-white transition-all group hover:bg-[#1e2532] border-l-2 border-transparent hover:border-slate-500" data-path="citas-y-andenes" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-amber-400 transition-colors">rv_hookup</span><span class="tracking-tight font-medium">Citas y Andenes</span></div><span class="text-[10px] font-mono text-slate-500 group-hover:text-slate-400">03</span></a><a class="flex items-center justify-between px-3 py-2 rounded text-[13px] text-slate-300 hover:text-white transition-all group hover:bg-[#1e2532] border-l-2 border-transparent hover:border-slate-500" data-path="ajustes" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-amber-400 transition-colors">rule</span><span class="tracking-tight font-medium">Ajustes</span></div><span class="text-[10px] font-mono text-slate-500 group-hover:text-slate-400">04</span></a><a class="flex items-center justify-between px-3 py-2 rounded text-[13px] text-slate-300 hover:text-white transition-all group hover:bg-[#1e2532] border-l-2 border-transparent hover:border-slate-500" data-path="salidas" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-amber-400 transition-colors">local_shipping</span><span class="tracking-tight font-medium">Salidas</span></div><span class="text-[10px] font-mono text-slate-500 group-hover:text-slate-400">05</span></a><a class="flex items-center justify-between px-3 py-2 rounded text-[13px] text-slate-300 hover:text-white transition-all group hover:bg-[#1e2532] border-l-2 border-transparent hover:border-slate-500" data-path="reportes" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-amber-400 transition-colors">bar_chart</span><span class="tracking-tight font-medium">Reportes</span></div><span class="text-[10px] font-mono text-slate-500 group-hover:text-slate-400">06</span></a><a class="flex items-center justify-between px-3 py-2 rounded text-[13px] text-slate-300 hover:text-white transition-all group hover:bg-[#1e2532] border-l-2 border-transparent hover:border-slate-500" data-path="cobranza" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-amber-400 transition-colors">receipt_long</span><span class="tracking-tight font-medium">Cobranza</span></div><span class="text-[10px] font-mono text-slate-500 group-hover:text-slate-400">07</span></a><a class="flex items-center justify-between px-3 py-2 rounded text-[13px] text-slate-300 hover:text-white transition-all group hover:bg-[#1e2532] border-l-2 border-transparent hover:border-slate-500" data-path="cargos-extra" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-amber-400 transition-colors">price_change</span><span class="tracking-tight font-medium">Cargos Extra</span></div><span class="text-[10px] font-mono text-slate-500 group-hover:text-slate-400">08</span></a><a class="flex items-center justify-between px-3 py-2 rounded text-[13px] text-slate-300 hover:text-white transition-all group hover:bg-[#1e2532] border-l-2 border-transparent hover:border-slate-500" data-path="integraciones-externas" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-amber-400 transition-colors">sync_alt</span><span class="tracking-tight font-medium">Integraciones externas</span></div><span class="text-[10px] font-mono text-slate-500 group-hover:text-slate-400">09</span></a><a class="flex items-center justify-between px-3 py-2 rounded text-[13px] text-slate-300 hover:text-white transition-all group hover:bg-[#1e2532] border-l-2 border-transparent hover:border-slate-500" data-path="configuracion" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-amber-400 transition-colors">settings</span><span class="tracking-tight font-medium">Configuración</span></div><span class="text-[10px] font-mono text-slate-500 group-hover:text-slate-400">10</span></a><a class="flex items-center justify-between px-3 py-2 rounded text-[13px] text-slate-300 hover:text-white transition-all group hover:bg-[#1e2532] border-l-2 border-transparent hover:border-slate-500" data-path="ayuda" href="#"><div class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[19px] text-slate-400 group-hover:text-amber-400 transition-colors">help_outline</span><span class="tracking-tight font-medium">Ayuda</span></div><span class="text-[10px] font-mono text-slate-500 group-hover:text-slate-400">11</span></a></nav></div><!-- Retro Console Readout Terminal Footer --><div class="p-3.5 border-t flex flex-col gap-2" style="border-color: #242c38; background: #13171e;"><div class="flex items-center justify-between text-[11px] font-mono"><span class="text-slate-400 font-medium uppercase tracking-wider text-[10px]">TERM-ST-740</span><span class="flex items-center gap-1.5 font-bold text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" style="box-shadow: 0 0 5px #10b981;"></span>ONLINE</span></div><div class="flex items-center justify-between text-[11px] font-mono px-2 py-1 rounded border" style="background: #191f28; border-color: #28323f;"><span class="text-slate-400 text-[10px]">HONEYWELL</span><span class="text-amber-400 font-semibold text-[10px]">CK65 • REV 4</span></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm z-40 flex items-center justify-between px-8"><div class="flex items-center gap-4 flex-1 max-w-xl"><div class="flex items-center w-full bg-slate-100/90 hover:bg-slate-100 border border-slate-200/80 rounded-xl px-3.5 py-1.5 shadow-inner transition-all focus-within:ring-2 focus-within:ring-blue-600/30 focus-within:border-blue-600 focus-within:bg-white"><select class="bg-transparent text-xs font-semibold text-slate-700 pr-2 outline-none cursor-pointer"><option>Todos los campos</option><option>SKU / Código</option><option>Tarima / Lote</option><option>Orden Recibo</option><option>Guía de Embarque</option></select><div class="h-4 w-[1px] bg-slate-300 mx-2.5"></div><span class="material-symbols-outlined text-slate-400 text-[18px] mr-1.5">search</span><input class="w-full bg-transparent text-xs text-slate-900 placeholder:text-slate-400 outline-none font-medium" placeholder="Buscar o escanear código de barras..." type="text"/><kbd class="text-[10px] font-mono font-bold bg-white border border-slate-200/90 px-1.5 py-0.5 rounded text-slate-600 shadow-xs">Ctrl+K</kbd></div></div><div class="flex items-center gap-5"><div class="flex items-center gap-2"><button class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-700 rounded-lg transition-colors text-xs font-semibold" title="Modo Dispositivo Terminal" type="button"><span class="material-symbols-outlined text-[16px] text-blue-600">devices</span><span>Terminal Scanner</span></button><button class="relative p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors border border-transparent hover:border-slate-200" title="Alertas de Operación" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-600 ring-2 ring-white"></span></button><div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 cursor-pointer transition-colors"><span class="material-symbols-outlined text-[18px] text-slate-600">language</span><span class="text-xs text-slate-800 font-bold">ESP</span><span class="material-symbols-outlined text-[16px] text-slate-400">expand_more</span></div></div><div class="h-7 w-[1px] bg-slate-200"></div><div class="flex items-center gap-3"><div class="flex flex-col text-right"><span class="text-xs font-bold text-slate-900 truncate max-w-[210px]">controlinterno2@gersalogistics.com.mx</span><span class="text-[11px] font-semibold text-blue-700">Coordinador de Auditoría</span></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover ring-2 ring-slate-200 shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByoT1AQnaG5zd0JD314allRRFADUcT8xXN7BVGyO1Xn9retfReidKNWfkDStG2amUM8x5VpApTPN2tEYXS0AdnSx6qsrQWe0pee7y8RifJnOvE-Seb-HoAdtOd6J5zw1cwUwHCrdD3LKyvS6OW7JnsFhOOrESrNZBWZU_2wh8W_IeBMKuhzNE7GajxjA6b9FJLUOkH5Fp1Xc8qOMH7Gwp-HXmxvdz2d9khMtgz"/></div></div></header><main class="relative pt-20 w-full px-8 pb-12 bg-[#f4f6fa] min-h-screen"><div class="flex flex-col w-full max-w-[1600px] mx-auto space-y-6">
+<!-- Compact Operational Header with Essential KPIs (Clean, No Progress Bars) -->
+<section class="relative overflow-hidden rounded-2xl bg-white border border-slate-200/90 shadow-sm">
+<div class="p-5 md:px-7 md:py-5">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs">
+<span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            ACTIVO
+          </span>
+<span class="text-xs font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">v4.8.2-PROD</span>
+<span class="text-xs font-medium text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-amber-500">schedule</span>
+            Turno Matutino • Bahía A-F
+          </span>
+</div>
+<h1 class="text-2xl font-extrabold text-slate-900 tracking-tight font-['Plus_Jakarta_Sans']">
+          Centro de Operaciones WMS
+        </h1>
+<p class="text-xs font-medium text-slate-500">
+          Stock &amp; Trace Online • Portal Principal de Control de Almacén y Gestión Logística
+        </p>
+</div>
+<!-- Quick Action Triggers -->
+<div class="flex flex-wrap items-center gap-2.5 self-start lg:self-center">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-all shadow-sm active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px] text-amber-400">qr_code_scanner</span>
+<span>Escanear Tarima</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs border border-slate-300 shadow-sm transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px] text-blue-600">download</span>
+<span>Reporte de Turno</span>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm shadow-blue-600/20 transition-all active:scale-95" type="button">
+<span class="material-symbols-outlined text-[17px]">add_circle</span>
+<span>Nueva Entrada</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Essential KPI Ribbon (Compact, Clean, NO Progress Bars) -->
+<div class="border-t border-slate-200/80 bg-slate-50/80 px-6 py-3.5">
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/70">
+<!-- KPI: SKUs Activos -->
+<div class="flex items-center gap-3 pt-2 sm:pt-0">
+<div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200/80 flex items-center justify-center text-indigo-600 shrink-0">
+<span class="material-symbols-outlined text-[20px]">category</span>
+</div>
+<div class="min-w-0">
+<span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">SKUs Activos</span>
+<div class="flex items-baseline gap-1.5">
+<span class="text-xl font-black text-slate-900 font-['Plus_Jakarta_Sans'] tabular-nums">24,850</span>
+<span class="text-[11px] font-semibold text-emerald-600 flex items-center">
+<span class="material-symbols-outlined text-[13px]">arrow_upward</span>320
+            </span>
+</div>
+</div>
+</div>
+<!-- KPI: Recibos Hoy -->
+<div class="flex items-center gap-3 pt-2 sm:pt-0 sm:pl-6">
+<div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200/80 flex items-center justify-center text-blue-600 shrink-0">
+<span class="material-symbols-outlined text-[20px]">move_to_inbox</span>
+</div>
+<div class="min-w-0">
+<span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Recibos Hoy</span>
+<div class="flex items-baseline gap-1.5">
+<span class="text-xl font-black text-slate-900 font-['Plus_Jakarta_Sans'] tabular-nums">42</span>
+<span class="text-[11px] font-bold text-blue-700 bg-blue-50 px-1 rounded">18 procesados</span>
+</div>
+</div>
+</div>
+<!-- KPI: Despachos -->
+<div class="flex items-center gap-3 pt-2 sm:pt-0 sm:pl-6">
+<div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200/80 flex items-center justify-center text-orange-600 shrink-0">
+<span class="material-symbols-outlined text-[20px]">local_shipping</span>
+</div>
+<div class="min-w-0">
+<span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Despachos</span>
+<div class="flex items-baseline gap-1.5">
+<span class="text-xl font-black text-slate-900 font-['Plus_Jakarta_Sans'] tabular-nums">128</span>
+<span class="text-[11px] font-bold text-orange-700 bg-orange-50 px-1 rounded">14 andenes</span>
+</div>
+</div>
+</div>
+<!-- KPI: Exactitud ERI -->
+<div class="flex items-center gap-3 pt-2 sm:pt-0 sm:pl-6">
+<div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-emerald-600 shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<div class="min-w-0">
+<span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Exactitud ERI</span>
+<div class="flex items-baseline gap-1.5">
+<span class="text-xl font-black text-emerald-700 font-['Plus_Jakarta_Sans'] tabular-nums">99.1%</span>
+<span class="text-[11px] font-semibold text-slate-500">Tol. ±0.5%</span>
+</div>
+</div>
+</div>
+<!-- KPI: Ocupación Almacén -->
+<div class="flex items-center gap-3 pt-2 sm:pt-0 sm:pl-6">
+<div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-amber-600 shrink-0">
+<span class="material-symbols-outlined text-[20px]">warehouse</span>
+</div>
+<div class="min-w-0">
+<span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Ocupación</span>
+<div class="flex items-baseline gap-1.5">
+<span class="text-xl font-black text-slate-900 font-['Plus_Jakarta_Sans'] tabular-nums">87.4%</span>
+<span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-1 rounded">Óptimo</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- MAIN HERO: 9 Operational Modules Grid with Rich 3D/Dimensional Glass Icons -->
+<section>
+<div class="flex items-center justify-between mb-5">
+<div class="flex items-center gap-2.5">
+<div class="h-3 w-3 rounded-full bg-blue-600 shadow-sm shadow-blue-500/50"></div>
+<h2 class="text-xl font-extrabold text-slate-900 tracking-tight font-['Plus_Jakarta_Sans']">Módulos de Gestión WMS</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-slate-200/90 text-slate-800 text-xs font-extrabold">9 Módulos Operativos</span>
+</div>
+<span class="text-xs font-semibold text-slate-500 hidden sm:inline-block">Acceso autorizado: Coordinador de Auditoría</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Module 1: Inventario (Warm Amber Dimensional 3D Box) -->
+<a class="group relative flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" href="#">
+<div>
+<div class="flex items-start justify-between mb-5">
+<!-- Stylized Dimensional Icon Container -->
+<div class="relative w-16 h-16 rounded-2xl flex items-center justify-center p-3 transition-transform group-hover:scale-105" style="background: linear-gradient(145deg, #fef3c7 0%, #f59e0b 55%, #b45309 100%); box-shadow: 0 10px 25px -4px rgba(217, 119, 6, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.25);">
+<!-- Ambient specular glow -->
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-white/30 via-transparent to-transparent pointer-events-none"></div>
+<div class="relative flex items-center justify-center text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]">
+<span class="material-symbols-outlined text-[36px]">inventory_2</span>
+</div>
+<!-- Small floating status badge on icon -->
+<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white shadow-xs flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[11px] font-bold">check</span>
+</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+<span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            En línea
+          </span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-amber-600 transition-colors font-['Plus_Jakarta_Sans']">Inventario</h3>
+<p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+          Control de existencias, ubicaciones en racks, lotes, caducidades y conteos cíclicos en tiempo real.
+        </p>
+</div>
+<div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+<div>
+<span class="block text-[10px] uppercase font-bold text-slate-400">Ubicaciones activas</span>
+<span class="text-xs font-extrabold text-slate-900">1,420 racks ocupados</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-amber-50 group-hover:bg-amber-500 text-amber-600 group-hover:text-white flex items-center justify-center transition-all shadow-xs">
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Module 2: Órdenes de Recibo (Cerulean / Royal Blue Inbound) -->
+<a class="group relative flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" href="#">
+<div>
+<div class="flex items-start justify-between mb-5">
+<!-- Stylized Dimensional Icon Container -->
+<div class="relative w-16 h-16 rounded-2xl flex items-center justify-center p-3 transition-transform group-hover:scale-105" style="background: linear-gradient(145deg, #bae6fd 0%, #0284c7 55%, #1e40af 100%); box-shadow: 0 10px 25px -4px rgba(2, 132, 199, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.25);">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-white/30 via-transparent to-transparent pointer-events-none"></div>
+<div class="relative flex items-center justify-center text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]">
+<span class="material-symbols-outlined text-[36px]">move_to_inbox</span>
+</div>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-blue-600 border-2 border-white shadow-xs flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[11px] font-bold">south</span>
+</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold">
+<span class="h-2 w-2 rounded-full bg-blue-500"></span>
+            Andenes
+          </span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors font-['Plus_Jakarta_Sans']">Órdenes de Recibo</h3>
+<p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+          Recepción de mercancía, cotejo contra orden de compra, escaneo ciego y tarimas LPN.
+        </p>
+</div>
+<div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+<div>
+<span class="block text-[10px] uppercase font-bold text-slate-400">En bahía de descarga</span>
+<span class="text-xs font-extrabold text-blue-700">6 camiones en andén</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-blue-50 group-hover:bg-blue-600 text-blue-600 group-hover:text-white flex items-center justify-center transition-all shadow-xs">
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Module 3: Citas y Andenes (Teal / Emerald Dock Logistics) -->
+<a class="group relative flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" href="#">
+<div>
+<div class="flex items-start justify-between mb-5">
+<!-- Stylized Dimensional Icon Container -->
+<div class="relative w-16 h-16 rounded-2xl flex items-center justify-center p-3 transition-transform group-hover:scale-105" style="background: linear-gradient(145deg, #a7f3d0 0%, #0d9488 55%, #115e59 100%); box-shadow: 0 10px 25px -4px rgba(13, 148, 136, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.25);">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-white/30 via-transparent to-transparent pointer-events-none"></div>
+<div class="relative flex items-center justify-center text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]">
+<span class="material-symbols-outlined text-[36px]">rv_hookup</span>
+</div>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-teal-600 border-2 border-white shadow-xs flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[11px] font-bold">schedule</span>
+</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-bold">
+<span class="h-2 w-2 rounded-full bg-teal-500"></span>
+            Slots / Patio
+          </span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-teal-600 transition-colors font-['Plus_Jakarta_Sans']">Citas y Andenes</h3>
+<p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+          Programación de slots de llegada, control de patio de remolques y tiempos de estadía.
+        </p>
+</div>
+<div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+<div>
+<span class="block text-[10px] uppercase font-bold text-slate-400">Llegadas programadas</span>
+<span class="text-xs font-extrabold text-teal-700">8 unidades en espera</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-teal-50 group-hover:bg-teal-600 text-teal-600 group-hover:text-white flex items-center justify-center transition-all shadow-xs">
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Module 4: Ajustes (Indigo / Violet Precision Audit) -->
+<a class="group relative flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" href="#">
+<div>
+<div class="flex items-start justify-between mb-5">
+<!-- Stylized Dimensional Icon Container -->
+<div class="relative w-16 h-16 rounded-2xl flex items-center justify-center p-3 transition-transform group-hover:scale-105" style="background: linear-gradient(145deg, #c7d2fe 0%, #6366f1 55%, #4338ca 100%); box-shadow: 0 10px 25px -4px rgba(99, 102, 241, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.25);">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-white/30 via-transparent to-transparent pointer-events-none"></div>
+<div class="relative flex items-center justify-center text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]">
+<span class="material-symbols-outlined text-[36px]">balance</span>
+</div>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-indigo-600 border-2 border-white shadow-xs flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[11px] font-bold">tune</span>
+</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold">
+            Auditoría
+          </span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors font-['Plus_Jakarta_Sans']">Ajustes</h3>
+<p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+          Ajustes de merma, diferencias de inventario, reclasificaciones de estado y autorizaciones.
+        </p>
+</div>
+<div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+<div>
+<span class="block text-[10px] uppercase font-bold text-slate-400">Por autorizar</span>
+<span class="text-xs font-extrabold text-indigo-700">3 folios pendientes</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-indigo-50 group-hover:bg-indigo-600 text-indigo-600 group-hover:text-white flex items-center justify-center transition-all shadow-xs">
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Module 5: Salidas / Picking (Vibrant Rust-Orange Dispatch) -->
+<a class="group relative flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" href="#">
+<div>
+<div class="flex items-start justify-between mb-5">
+<!-- Stylized Dimensional Icon Container -->
+<div class="relative w-16 h-16 rounded-2xl flex items-center justify-center p-3 transition-transform group-hover:scale-105" style="background: linear-gradient(145deg, #fed7aa 0%, #ea580c 55%, #9a3412 100%); box-shadow: 0 10px 25px -4px rgba(234, 88, 12, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.25);">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-white/30 via-transparent to-transparent pointer-events-none"></div>
+<div class="relative flex items-center justify-center text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]">
+<span class="material-symbols-outlined text-[36px]">local_shipping</span>
+</div>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-orange-600 border-2 border-white shadow-xs flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[11px] font-bold">north_east</span>
+</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold">
+<span class="h-2 w-2 rounded-full bg-orange-500"></span>
+            Picking
+          </span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-orange-600 transition-colors font-['Plus_Jakarta_Sans']">Salidas</h3>
+<p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+          Picking por olas, packing, validación de bultos, cartas porte y despacho logístico expedito.
+        </p>
+</div>
+<div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+<div>
+<span class="block text-[10px] uppercase font-bold text-slate-400">En surtido activo</span>
+<span class="text-xs font-extrabold text-orange-700">24 pedidos en curso</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-orange-50 group-hover:bg-orange-600 text-orange-600 group-hover:text-white flex items-center justify-center transition-all shadow-xs">
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Module 6: Reportes (Dark Cyan & Emerald Analytics) -->
+<a class="group relative flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" href="#">
+<div>
+<div class="flex items-start justify-between mb-5">
+<!-- Stylized Dimensional Icon Container -->
+<div class="relative w-16 h-16 rounded-2xl flex items-center justify-center p-3 transition-transform group-hover:scale-105" style="background: linear-gradient(145deg, #bae6fd 0%, #0891b2 55%, #0f766e 100%); box-shadow: 0 10px 25px -4px rgba(8, 145, 178, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.25);">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-white/30 via-transparent to-transparent pointer-events-none"></div>
+<div class="relative flex items-center justify-center text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]">
+<span class="material-symbols-outlined text-[36px]">analytics</span>
+</div>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-cyan-600 border-2 border-white shadow-xs flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[11px] font-bold">monitoring</span>
+</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold">
+            BI &amp; Excel
+          </span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-cyan-700 transition-colors font-['Plus_Jakarta_Sans']">Reportes</h3>
+<p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+          Trazabilidad completa, KPIs de rotación ABC, reportes de estadía fiscal y exportación consolidada.
+        </p>
+</div>
+<div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+<div>
+<span class="block text-[10px] uppercase font-bold text-slate-400">Cierre disponible</span>
+<span class="text-xs font-extrabold text-cyan-700">Auditoría mensual lista</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-cyan-50 group-hover:bg-cyan-600 text-cyan-600 group-hover:text-white flex items-center justify-center transition-all shadow-xs">
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Module 7: Cobranza (Mint Emerald Financial Scale) -->
+<a class="group relative flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" href="#">
+<div>
+<div class="flex items-start justify-between mb-5">
+<!-- Stylized Dimensional Icon Container -->
+<div class="relative w-16 h-16 rounded-2xl flex items-center justify-center p-3 transition-transform group-hover:scale-105" style="background: linear-gradient(145deg, #a7f3d0 0%, #10b981 55%, #047857 100%); box-shadow: 0 10px 25px -4px rgba(16, 185, 129, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.25);">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-white/30 via-transparent to-transparent pointer-events-none"></div>
+<div class="relative flex items-center justify-center text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]">
+<span class="material-symbols-outlined text-[36px]">payments</span>
+</div>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-600 border-2 border-white shadow-xs flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[11px] font-bold">attach_money</span>
+</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+            Tarifas
+          </span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-emerald-700 transition-colors font-['Plus_Jakarta_Sans']">Cobranza</h3>
+<p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+          Cálculo de días de estadía, tarifas por posición tarima, maniobras de descarga y servicios de valor.
+        </p>
+</div>
+<div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+<div>
+<span class="block text-[10px] uppercase font-bold text-slate-400">Facturación periodo</span>
+<span class="text-xs font-black text-emerald-700">$148,200 MXN</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-emerald-50 group-hover:bg-emerald-600 text-emerald-600 group-hover:text-white flex items-center justify-center transition-all shadow-xs">
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Module 8: Configuración (Platinum Slate Chrome Precision) -->
+<a class="group relative flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" href="#">
+<div>
+<div class="flex items-start justify-between mb-5">
+<!-- Stylized Dimensional Icon Container -->
+<div class="relative w-16 h-16 rounded-2xl flex items-center justify-center p-3 transition-transform group-hover:scale-105" style="background: linear-gradient(145deg, #cbd5e1 0%, #475569 55%, #0f172a 100%); box-shadow: 0 10px 25px -4px rgba(71, 85, 105, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.35);">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-white/30 via-transparent to-transparent pointer-events-none"></div>
+<div class="relative flex items-center justify-center text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]">
+<span class="material-symbols-outlined text-[36px]">settings_suggest</span>
+</div>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-slate-700 border-2 border-white shadow-xs flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[11px] font-bold">build</span>
+</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold">
+            Admin
+          </span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-slate-700 transition-colors font-['Plus_Jakarta_Sans']">Configuración</h3>
+<p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+          Topología del almacén, zonificación por temperatura, perfiles de acceso y terminales de radiofrecuencia.
+        </p>
+</div>
+<div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+<div>
+<span class="block text-[10px] uppercase font-bold text-slate-400">Topología general</span>
+<span class="text-xs font-extrabold text-slate-800">12 naves operativas</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-slate-100 group-hover:bg-slate-800 text-slate-600 group-hover:text-white flex items-center justify-center transition-all shadow-xs">
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Module 9: Integraciones Externas (Electric Violet Multi-Cloud Sync) -->
+<a class="group relative flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" href="#">
+<div>
+<div class="flex items-start justify-between mb-5">
+<!-- Stylized Dimensional Icon Container -->
+<div class="relative w-16 h-16 rounded-2xl flex items-center justify-center p-3 transition-transform group-hover:scale-105" style="background: linear-gradient(145deg, #e9d5ff 0%, #9333ea 55%, #581c87 100%); box-shadow: 0 10px 25px -4px rgba(147, 51, 234, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.25);">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-white/30 via-transparent to-transparent pointer-events-none"></div>
+<div class="relative flex items-center justify-center text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]">
+<span class="material-symbols-outlined text-[36px]">sync_alt</span>
+</div>
+<span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-purple-600 border-2 border-white shadow-xs flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[11px] font-bold">bolt</span>
+</span>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-700 text-xs font-bold">
+            EDI / REST
+          </span>
+</div>
+<h3 class="text-lg font-bold text-slate-900 group-hover:text-purple-700 transition-colors font-['Plus_Jakarta_Sans']">Integraciones Externas</h3>
+<p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+          Conectores API en tiempo real con SAP ERP, Oracle SCM, aduanas, Mercado Libre y plataformas de transporte.
+        </p>
+</div>
+<div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+<div>
+<span class="block text-[10px] uppercase font-bold text-slate-400">Disponibilidad APIs</span>
+<span class="text-xs font-extrabold text-purple-700">99.98% Uptime</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-purple-50 group-hover:bg-purple-600 text-purple-600 group-hover:text-white flex items-center justify-center transition-all shadow-xs">
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</div>
+</div>
+</a>
+</div>
+</section>
+<!-- Interactive Client-side shortcut helper -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.querySelector('header input[type="text"]');
+    if (searchInput) {
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+      });
+    }
+  });
+</script>
+</div></main></div>
+</body></html>

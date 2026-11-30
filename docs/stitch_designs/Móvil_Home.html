@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>GERSA Logistics - WMS Stock &amp; Trace</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gersa: {
+              50: '#edf8ff',
+              100: '#d7effe',
+              500: '#008de4',
+              600: '#0072bc',
+              700: '#005b96',
+              800: '#034a7a',
+              900: '#093f66'
+            },
+            industrial: {
+              surface: '#f3f6f9',
+              dark: '#1e293b',
+              accent: '#f59e0b',
+              success: '#10b981'
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- Custom CSS for ergonomics and touch response -->
+<style data-purpose="mobile-touch-styles">
+    /* High contrast text and touch targets for rugged/warehouse handhelds */
+    .touch-target {
+      min-height: 52px;
+      -webkit-tap-highlight-color: rgba(0, 114, 188, 0.15);
+    }
+    
+    .touch-target:active {
+      transform: scale(0.985);
+      background-color: #e2e8f0;
+    }
+
+    /* Custom scrollbar suppression for native handheld app feel */
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    
+    body {
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex justify-center items-start min-h-screen">
+<!-- Mobile Device Shell Frame -->
+<div class="w-full max-w-md bg-white min-h-screen shadow-2xl flex flex-col relative pb-20">
+<!-- BEGIN: Header Section -->
+<header class="bg-gersa-600 text-white sticky top-0 z-40 shadow-md">
+<!-- Status & Device Info Bar -->
+<div class="bg-gersa-800 px-4 py-1.5 flex items-center justify-between text-xs font-mono tracking-tight text-gersa-100">
+<div class="flex items-center space-x-2">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-emerald-500 animate-pulse"></span>
+<span class="font-semibold text-emerald-300">ONLINE</span>
+<span class="text-slate-400">|</span>
+<span class="truncate max-w-[120px] text-[11px] text-slate-200">Terminal: Zebra TC26</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="bg-blue-900/60 px-2 py-0.5 rounded text-[11px] text-blue-200 font-sans font-medium">CEDIS Norte</span>
+<svg class="lucide lucide-wifi w-3.5 h-3.5 text-emerald-400" data-lucide="wifi" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20h.01"></path><path d="M2 8.82a15 15 0 0 1 20 0"></path><path d="M5 12.859a10 10 0 0 1 14 0"></path><path d="M8.5 16.429a5 5 0 0 1 7 0"></path></svg>
+<svg class="lucide lucide-battery-charging w-3.5 h-3.5 text-blue-200" data-lucide="battery-charging" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m11 7-3 5h4l-3 5"></path><path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935"></path><path d="M22 14v-4"></path><path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936"></path></svg>
+</div>
+</div>
+<!-- Main Navigation Brand Header -->
+<div class="px-4 py-3 flex items-center justify-between">
+<div class="flex items-center space-x-2.5">
+<!-- Logo & Branding Icon -->
+<div class="w-9 h-9 rounded-lg bg-white flex items-center justify-center shadow-inner">
+<svg class="lucide lucide-package-search w-5 h-5 text-gersa-600" data-lucide="package-search" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"></path><path d="m7.5 4.27 9 5.15"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><line x1="12" x2="12" y1="22" y2="12"></line><circle cx="18.5" cy="15.5" r="2.5"></circle><path d="M20.27 17.27 22 19"></path></svg>
+</div>
+<div>
+<div class="flex items-baseline space-x-1.5">
+<span class="font-black text-lg tracking-wider text-white">GERSA</span>
+<span class="text-[11px] font-bold tracking-widest text-sky-200 uppercase">WMS S&amp;T</span>
+</div>
+<p class="text-[10px] text-sky-100 truncate max-w-[190px]">controlinterno2@gersalogistics.com.mx</p>
+</div>
+</div>
+<div class="flex items-center space-x-1">
+<!-- Quick User / Settings Switch -->
+<button aria-label="Notificaciones" class="p-2 rounded-lg bg-gersa-700 active:bg-gersa-800 text-sky-100 hover:text-white" type="button">
+<svg class="lucide lucide-bell w-5 h-5" data-lucide="bell" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>
+</button>
+<button aria-label="Menú principal" class="p-2 rounded-lg bg-gersa-700 active:bg-gersa-800 text-sky-100 hover:text-white" type="button">
+<svg class="lucide lucide-menu w-5 h-5" data-lucide="menu" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg>
+</button>
+</div>
+</div>
+<!-- Direct LPN/Order Fast Scanner Bar -->
+<div class="px-3.5 pb-3">
+<div class="relative flex items-center shadow-sm">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<svg class="lucide lucide-barcode w-5 h-5 text-gersa-600" data-lucide="barcode" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M3 5v14"></path><path d="M8 5v14"></path><path d="M12 5v14"></path><path d="M17 5v14"></path><path d="M21 5v14"></path></svg>
+</div>
+<input class="block w-full pl-11 pr-24 py-2.5 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-lg border-0 focus:ring-2 focus:ring-amber-400 focus:outline-none font-medium shadow-inner" placeholder="Escanear Folio, Tarima LPN o SKU..." type="text"/>
+<div class="absolute inset-y-1 right-1 flex items-center space-x-1">
+<button class="h-full px-2.5 bg-gersa-50 text-gersa-700 rounded-md font-bold text-xs flex items-center active:bg-gersa-200" type="button">
+<svg class="lucide lucide-search w-4 h-4 mr-1" data-lucide="search" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg> Ir
+            </button>
+<button class="h-full px-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-md flex items-center justify-center active:scale-95 shadow" type="button">
+<svg class="lucide lucide-scan-line w-4 h-4" data-lucide="scan-line" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M7 12h10"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- END: Header Section -->
+<!-- BEGIN: Quick Action Banner (Operario de Piso) -->
+<div class="bg-gradient-to-r from-sky-50 to-indigo-50 border-b border-sky-100 px-4 py-2.5">
+<div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+<span class="flex items-center text-gersa-700">
+<svg class="lucide lucide-zap w-4 h-4 text-amber-500 mr-1.5 fill-amber-500" data-lucide="zap" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg>
+          Atajos Rápidos de Turno
+        </span>
+<span class="text-[11px] text-slate-500">Turno 1 | Muelle 04</span>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-2">
+<button class="flex items-center justify-center p-2.5 rounded-lg bg-white border border-gersa-200 shadow-sm active:bg-blue-50 text-left" type="button">
+<svg class="lucide lucide-plus-circle w-4 h-4 text-gersa-600 mr-2 flex-shrink-0" data-lucide="plus-circle" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>
+<span class="text-xs font-bold text-slate-800 leading-tight">Nuevo Recibo</span>
+</button>
+<button class="flex items-center justify-center p-2.5 rounded-lg bg-white border border-gersa-200 shadow-sm active:bg-blue-50 text-left" type="button">
+<svg class="lucide lucide-boxes w-4 h-4 text-gersa-600 mr-2 flex-shrink-0" data-lucide="boxes" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></svg>
+<span class="text-xs font-bold text-slate-800 leading-tight">Escanear Tarima</span>
+</button>
+</div>
+</div>
+<!-- END: Quick Action Banner -->
+<!-- BEGIN: Warehouse Operations Modules (Accordeon / Segmented View) -->
+<main class="flex-1 px-3 py-3 space-y-3" data-purpose="warehouse-modules-container"><!-- SECTION 1: Recibos -->
+<section class="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm" data-module="recibos">
+<div class="bg-gersa-600 px-3.5 py-2.5 flex items-center justify-between cursor-pointer" onclick="toggleSection('sec-recibos', 'arrow-recibos')">
+<div class="flex items-center space-x-2 text-white">
+<svg class="lucide lucide-inbox w-5 h-5 text-sky-200" data-lucide="inbox" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+<h2 class="text-sm font-extrabold uppercase tracking-wide">Recibos</h2>
+<span class="ml-1 text-[11px] bg-gersa-700 px-2 py-0.5 rounded-full text-sky-100 font-bold">5</span>
+</div>
+<svg class="lucide lucide-chevron-up w-5 h-5 text-white transition-transform duration-200" data-lucide="chevron-up" fill="none" height="24" id="arrow-recibos" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m18 15-6-6-6 6"></path></svg>
+</div>
+<div class="divide-y divide-slate-100" id="sec-recibos">
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-sky-50 text-gersa-600 flex items-center justify-center border border-sky-100 flex-shrink-0">
+<svg class="lucide lucide-file-plus w-5 h-5" data-lucide="file-plus" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M9 15h6"></path><path d="M12 18v-6"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Crear nueva orden</p>
+<p class="text-[11px] text-slate-400">Apertura y registro de entrada ASN</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-sky-50 text-gersa-600 flex items-center justify-center border border-sky-100 flex-shrink-0">
+<svg class="lucide lucide-package-plus w-5 h-5" data-lucide="package-plus" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 16h6"></path><path d="M19 13v6"></path><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"></path><path d="m7.5 4.27 9 5.15"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><line x1="12" x2="12" y1="22" y2="12"></line></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Recibir</p>
+<p class="text-[11px] text-slate-400">Captura de material y bultos ciegos</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-sky-50 text-gersa-600 flex items-center justify-center border border-sky-100 flex-shrink-0">
+<svg class="lucide lucide-clipboard-list w-5 h-5" data-lucide="clipboard-list" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Recibir por orden</p>
+<p class="text-[11px] text-slate-400">Validación estricta con remisión/ASN</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-sky-50 text-gersa-600 flex items-center justify-center border border-sky-100 flex-shrink-0">
+<svg class="lucide lucide-file-search w-5 h-5" data-lucide="file-search" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"></path><path d="m9 18-1.5-1.5"></path><circle cx="5" cy="14" r="3"></circle></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Buscar orden</p>
+<p class="text-[11px] text-slate-400">Consulta y trazabilidad de ingresos</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-sky-50 text-gersa-600 flex items-center justify-center border border-sky-100 flex-shrink-0">
+<svg class="lucide lucide-package-search w-5 h-5" data-lucide="package-search" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"></path><path d="m7.5 4.27 9 5.15"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><line x1="12" x2="12" y1="22" y2="12"></line><circle cx="18.5" cy="15.5" r="2.5"></circle><path d="M20.27 17.27 22 19"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Agregar anexos e imágenes</p>
+<p class="text-[11px] text-slate-400">Evidencias fotográficas, sellos y precintos</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+</div>
+</section>
+<!-- SECTION 2: Movimientos Internos -->
+<section class="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm" data-module="movimientos">
+<div class="bg-gersa-600 px-3.5 py-2.5 flex items-center justify-between cursor-pointer" onclick="toggleSection('sec-movimientos', 'arrow-movimientos')">
+<div class="flex items-center space-x-2 text-white">
+<svg class="lucide lucide-refresh-cw w-5 h-5 text-sky-200" data-lucide="refresh-cw" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
+<h2 class="text-sm font-extrabold uppercase tracking-wide">Movimientos Internos</h2>
+<span class="ml-1 text-[11px] bg-gersa-700 px-2 py-0.5 rounded-full text-sky-100 font-bold">3</span>
+</div>
+<svg class="lucide lucide-chevron-up w-5 h-5 text-white transition-transform duration-200" data-lucide="chevron-up" fill="none" height="24" id="arrow-movimientos" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m18 15-6-6-6 6"></path></svg>
+</div>
+<div class="divide-y divide-slate-100" id="sec-movimientos">
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-100 flex-shrink-0">
+<svg class="lucide lucide-move w-5 h-5" data-lucide="move" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v20"></path><path d="m15 19-3 3-3-3"></path><path d="m19 9 3 3-3 3"></path><path d="M2 12h20"></path><path d="m5 9-3 3 3 3"></path><path d="m9 5 3-3 3 3"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Cambio de localidad</p>
+<p class="text-[11px] text-slate-400">Reubicación unitaria de tarima o caja</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-100 flex-shrink-0">
+<svg class="lucide lucide-truck w-5 h-5" data-lucide="truck" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Cambiar todo a otra localidad</p>
+<p class="text-[11px] text-slate-400">Vaciado y transferencia masiva de rack</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-100 flex-shrink-0">
+<svg class="lucide lucide-boxes w-5 h-5" data-lucide="boxes" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Reubicación de tarimas LPN</p>
+<p class="text-[11px] text-slate-400">Asignación de posición en racks altos</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+</div>
+</section>
+<!-- SECTION 3: Inventario -->
+<section class="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm" data-module="inventario">
+<div class="bg-gersa-600 px-3.5 py-2.5 flex items-center justify-between cursor-pointer" onclick="toggleSection('sec-inventario', 'arrow-inventario')">
+<div class="flex items-center space-x-2 text-white">
+<svg class="lucide lucide-layout-grid w-5 h-5 text-sky-200" data-lucide="layout-grid" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect></svg>
+<h2 class="text-sm font-extrabold uppercase tracking-wide">Inventario</h2>
+<span class="ml-1 text-[11px] bg-gersa-700 px-2 py-0.5 rounded-full text-sky-100 font-bold">11</span>
+</div>
+<svg class="lucide lucide-chevron-up w-5 h-5 text-white transition-transform duration-200" data-lucide="chevron-up" fill="none" height="24" id="arrow-inventario" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m18 15-6-6-6 6"></path></svg>
+</div>
+<div class="divide-y divide-slate-100" id="sec-inventario"><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors border-l-4 border-amber-400 bg-amber-50/50" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center border border-amber-400 flex-shrink-0 font-black shadow-sm"><svg class="lucide lucide-badge-check w-5 h-5 text-slate-950 fill-amber-500" data-lucide="badge-check" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg></div><div><div class="flex items-center space-x-1.5"><p class="text-sm font-black text-slate-900">Problem Solver &amp; Bloqueos por Discrepancia</p><span class="bg-amber-500 text-slate-950 font-black text-[9px] px-1.5 py-0.5 rounded tracking-wide">SOLVER</span></div><p class="text-[11px] text-slate-600 leading-tight mt-0.5">Bloqueo auto de bin/rack por faltante en picking, empaque incompleto o tote discrepante en Wall</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-amber-700" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0"><svg class="lucide lucide-layout-grid w-5 h-5" data-lucide="layout-grid" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></svg></div><div><p class="text-sm font-bold text-slate-800">Liberar Casillas &amp; Ubicaciones Bloqueadas</p><p class="text-[11px] text-slate-400">Desbloqueo forzado y resolución de bines congelados en Wall o mesa</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0"><svg class="lucide lucide-printer w-5 h-5" data-lucide="printer" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect height="8" rx="1" width="12" x="6" y="14"></rect></svg></div><div><p class="text-sm font-bold text-slate-800">Reimpresión de Guías &amp; Etiquetas</p><p class="text-[11px] text-slate-400">Reimpresión de etiquetas LPN dañadas, Waybills y precintos</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0"><svg class="lucide lucide-layers w-5 h-5" data-lucide="layers" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg></div><div><p class="text-sm font-bold text-slate-800">Consolidar paquetes</p><p class="text-[11px] text-slate-400">Compactación de bultos y tarimas parciales</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0"><svg class="lucide lucide-git-pull-request w-5 h-5" data-lucide="git-pull-request" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg></div><div><p class="text-sm font-bold text-slate-800">Dividir paquete</p><p class="text-[11px] text-slate-400">Desconsolidación o fraccionamiento LPN</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0"><svg class="lucide lucide-map w-5 h-5" data-lucide="map" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg></div><div><p class="text-sm font-bold text-slate-800">Comprobación de la ubicación</p><p class="text-[11px] text-slate-400">Validación física y capacidad de posición</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0"><svg class="lucide lucide-boxes w-5 h-5" data-lucide="boxes" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></svg></div><div><p class="text-sm font-bold text-slate-800">Consulta la disponibilidad</p><p class="text-[11px] text-slate-400">Consulta de existencias, FIFO y caducidades</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0"><svg class="lucide lucide-barcode w-5 h-5" data-lucide="barcode" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M3 5v14"></path><path d="M8 5v14"></path><path d="M12 5v14"></path><path d="M17 5v14"></path><path d="M21 5v14"></path></svg></div><div><p class="text-sm font-bold text-slate-800">Info. de etiqueta</p><p class="text-[11px] text-slate-400">Lectura de código QR/barra e historial</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0"><svg class="lucide lucide-package-search w-5 h-5" data-lucide="package-search" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"></path><path d="m7.5 4.27 9 5.15"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><line x1="12" x2="12" y1="22" y2="12"></line><circle cx="18.5" cy="15.5" r="2.5"></circle><path d="M20.27 17.27 22 19"></path></svg></div><div><p class="text-sm font-bold text-slate-800">Agregar anexos e imágenes</p><p class="text-[11px] text-slate-400">Registro multimedia de piezas y etiquetas</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0"><svg class="lucide lucide-truck w-5 h-5" data-lucide="truck" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></div><div><p class="text-sm font-bold text-slate-800">Reporte de reposición</p><p class="text-[11px] text-slate-400">Solicitudes y alertas de reabastecimiento</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0"><svg class="lucide lucide-layout-grid w-5 h-5" data-lucide="layout-grid" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect></svg></div><div><p class="text-sm font-bold text-slate-800">Contabilizar localidad</p><p class="text-[11px] text-slate-400">Inventario ciego programado por pasillo</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a></div>
+</section>
+<!-- SECTION 4: Surtido / Picking -->
+<section class="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm" data-module="picking">
+<div class="bg-gersa-600 px-3.5 py-2.5 flex items-center justify-between cursor-pointer" onclick="toggleSection('sec-picking', 'arrow-picking')">
+<div class="flex items-center space-x-2 text-white">
+<svg class="lucide lucide-shopping-cart w-5 h-5 text-sky-200" data-lucide="shopping-cart" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+<h2 class="text-sm font-extrabold uppercase tracking-wide">Surtido / Picking</h2>
+<span class="ml-1 text-[11px] bg-gersa-700 px-2 py-0.5 rounded-full text-sky-100 font-bold">5</span>
+</div>
+<svg class="lucide lucide-chevron-up w-5 h-5 text-white transition-transform duration-200" data-lucide="chevron-up" fill="none" height="24" id="arrow-picking" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m18 15-6-6-6 6"></path></svg>
+</div>
+<div class="divide-y divide-slate-100" id="sec-picking">
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center border border-indigo-100 flex-shrink-0">
+<svg class="lucide lucide-clipboard-list w-5 h-5" data-lucide="clipboard-list" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Lista de surtido (Mono-orden)</p>
+<p class="text-[11px] text-slate-400">Surtir 1 orden individual a la vez paso a paso</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center border border-indigo-100 flex-shrink-0">
+<svg class="lucide lucide-boxes w-5 h-5" data-lucide="boxes" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Surtido multi-orden (Batch Picking)</p>
+<p class="text-[11px] text-slate-400">Surtir N órdenes simultáneamente en carro/totes</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center border border-indigo-100 flex-shrink-0">
+<svg class="lucide lucide-layers w-5 h-5" data-lucide="layers" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Surtido por Ola (Wave Picking)</p>
+<p class="text-[11px] text-slate-400">Agrupación prioritaria por corte de hora</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center border border-indigo-100 flex-shrink-0">
+<svg class="lucide lucide-map w-5 h-5" data-lucide="map" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Surtido por Zona / Pasillo</p>
+<p class="text-[11px] text-slate-400">Segmentación por estantería o nivel de piso</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center border border-indigo-100 flex-shrink-0">
+<svg class="lucide lucide-git-pull-request w-5 h-5" data-lucide="git-pull-request" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Reasignación de Órdenes &amp; Balanceo</p>
+<p class="text-[11px] text-slate-400">Transferencia de carga de trabajo entre pickers</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+</div>
+</section>
+<!-- SECTION 5: Batch de Tareas & Inducción (Nuevo Lote / Línea) -->
+<section class="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm" data-module="batch-induccion">
+<div class="bg-gersa-600 px-3.5 py-2.5 flex items-center justify-between cursor-pointer" onclick="toggleSection('sec-batch-induc', 'arrow-batch-induc')">
+<div class="flex items-center space-x-2 text-white">
+<svg class="lucide lucide-boxes w-5 h-5 text-sky-200" data-lucide="boxes" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></svg>
+<h2 class="text-sm font-extrabold uppercase tracking-wide">Batch de Tareas &amp; Inducción</h2>
+<span class="ml-1 text-[9px] bg-amber-500 text-slate-950 px-2 py-0.5 rounded font-black tracking-wide">LOTE / LÍNEA</span>
+</div>
+<svg class="lucide lucide-chevron-up w-5 h-5 text-white transition-transform duration-200" data-lucide="chevron-up" fill="none" height="24" id="arrow-batch-induc" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m18 15-6-6-6 6"></path></svg>
+</div>
+<div class="divide-y divide-slate-100" id="sec-batch-induc">
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-sky-50 text-gersa-600 flex items-center justify-center border border-sky-100 flex-shrink-0">
+<svg class="lucide lucide-truck w-5 h-5" data-lucide="truck" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Acomodo y Clasificación de Totes por Línea</p>
+<p class="text-[11px] text-slate-400">Recepción con N totes asignados a carritos/bahías por línea</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-sky-50 text-gersa-600 flex items-center justify-center border border-sky-100 flex-shrink-0">
+<svg class="lucide lucide-layers w-5 h-5" data-lucide="layers" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Consolidación de Lote de Totes</p>
+<p class="text-[11px] text-slate-400">Agrupación física de totes surtidos previa a inducción en pared</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-sky-50 text-gersa-600 flex items-center justify-center border border-sky-100 flex-shrink-0">
+<svg class="lucide lucide-clipboard-check w-5 h-5" data-lucide="clipboard-check" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Auditoría de Totes de Lote</p>
+<p class="text-[11px] text-slate-400">Validación de líneas y contenedores completos antes de enviar a pared</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+</div>
+</section>
+<!-- SECTION 6: Put-to-Wall & Wall Operativo (Pared Activa) -->
+<section class="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm" data-module="put-to-wall">
+<div class="bg-gersa-600 px-3.5 py-2.5 flex items-center justify-between cursor-pointer" onclick="toggleSection('sec-putwall', 'arrow-putwall')">
+<div class="flex items-center space-x-2 text-white">
+<svg class="lucide lucide-grid w-5 h-5 text-sky-200" data-lucide="grid" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" width="18" x="3" y="3"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></svg>
+<h2 class="text-sm font-extrabold uppercase tracking-wide">Put-to-Wall &amp; Wall Operativo</h2>
+<span class="ml-1 text-[9px] bg-emerald-400 text-slate-950 px-2 py-0.5 rounded font-black tracking-wide">PARED ACTIVA</span>
+</div>
+<svg class="lucide lucide-chevron-up w-5 h-5 text-white transition-transform duration-200" data-lucide="chevron-up" fill="none" height="24" id="arrow-putwall" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m18 15-6-6-6 6"></path></svg>
+</div>
+<div class="divide-y divide-slate-100" id="sec-putwall"><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-sky-50 text-gersa-600 flex items-center justify-center border border-sky-100 flex-shrink-0"><svg class="lucide lucide-link w-5 h-5" data-lucide="link" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></div><div><p class="text-sm font-bold text-slate-800">Inducción de Tarea desde Batch</p><p class="text-[11px] text-slate-400">El Wall solicita o toma una tarea completa proveniente de Batch</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-sky-50 text-gersa-600 flex items-center justify-center border border-sky-100 flex-shrink-0"><svg class="lucide lucide-layout-dashboard w-5 h-5" data-lucide="layout-dashboard" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><rect height="9" rx="1" width="7" x="3" y="3"></rect><rect height="5" rx="1" width="7" x="14" y="3"></rect><rect height="9" rx="1" width="7" x="14" y="12"></rect><rect height="5" rx="1" width="7" x="3" y="16"></rect></svg></div><div><p class="text-sm font-bold text-slate-800">Distribución Guiada Tote a Bin (Flujo Estricto)</p><p class="text-[11px] text-slate-400">Tote -&gt; Bin -&gt; pieza a pieza bloqueante hasta liquidar SKU</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a><a class="touch-target flex items-center justify-between px-3.5 py-3 bg-amber-50 hover:bg-amber-100 transition-colors border-l-4 border-amber-400" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center border border-amber-400 flex-shrink-0 font-bold shadow-sm"><svg class="lucide lucide-zap w-5 h-5 fill-slate-950" data-lucide="zap" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></div><div><div class="flex items-center space-x-1.5"><p class="text-sm font-black text-slate-900">Cambio de Tote por Faltante &amp; Alerta Andón</p><span class="bg-amber-500 text-slate-950 font-black text-[9px] px-1.5 py-0.5 rounded tracking-wide">ANDÓN</span></div><p class="text-[11px] text-slate-700 leading-tight mt-0.5">Retención de Tote discrepante en buffer + disparo de Andón para soporte, continuando clasificación en pared</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-amber-700" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-sky-50 text-gersa-600 flex items-center justify-center border border-sky-100 flex-shrink-0"><svg class="lucide lucide-check-circle-2 w-5 h-5" data-lucide="check-circle-2" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></div><div><p class="text-sm font-bold text-slate-800">Liberación Automática y Despeje de Casilla</p><p class="text-[11px] text-slate-400">Cierre de orden completada y liberación luminosa para empaque</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a><a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#"><div class="flex items-center space-x-3.5"><div class="w-10 h-10 rounded-lg bg-sky-50 text-gersa-600 flex items-center justify-center border border-sky-100 flex-shrink-0"><svg class="lucide lucide-rotate-ccw w-5 h-5" data-lucide="rotate-ccw" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></div><div><p class="text-sm font-bold text-slate-800">Auditoría &amp; Despeje Manual de Wall</p><p class="text-[11px] text-slate-400">Inspección de bines retenidos o saldos</p></div></div><svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="m9 18 6-6-6-6"></path></svg></a></div>
+</section>
+<!-- SECTION 7: Packing & Empaquetado -->
+<section class="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm" data-module="packing">
+<div class="bg-gersa-600 px-3.5 py-2.5 flex items-center justify-between cursor-pointer" onclick="toggleSection('sec-packing', 'arrow-packing')">
+<div class="flex items-center space-x-2 text-white">
+<svg class="lucide lucide-package-check w-5 h-5 text-sky-200" data-lucide="package-check" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m16 16 2 2 4-4"></path><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"></path><path d="m7.5 4.27 9 5.15"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><line x1="12" x2="12" y1="22" y2="12"></line></svg>
+<h2 class="text-sm font-extrabold uppercase tracking-wide">Packing &amp; Empaquetado</h2>
+<span class="ml-1 text-[11px] bg-gersa-700 px-2 py-0.5 rounded-full text-sky-100 font-bold">4</span>
+</div>
+<svg class="lucide lucide-chevron-up w-5 h-5 text-white transition-transform duration-200" data-lucide="chevron-up" fill="none" height="24" id="arrow-packing" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m18 15-6-6-6 6"></path></svg>
+</div>
+<div class="divide-y divide-slate-100" id="sec-packing">
+<!-- Opción estrella destacada AUTO-DETECT -->
+<a class="touch-target flex items-center justify-between px-3.5 py-3 bg-amber-50 hover:bg-amber-100 transition-colors border-l-4 border-amber-400" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center border border-amber-400 flex-shrink-0 font-black shadow-sm">
+<svg class="lucide lucide-zap w-5 h-5 fill-slate-950" data-lucide="zap" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg>
+</div>
+<div>
+<div class="flex items-center space-x-1.5">
+<p class="text-sm font-black text-slate-900">Mesa de Empaque Inteligente</p>
+<span class="bg-amber-500 text-slate-950 font-black text-[9px] px-1.5 py-0.5 rounded tracking-wide">AUTO-DETECT</span>
+</div>
+<p class="text-[11px] text-slate-700 leading-tight mt-0.5">Escaneo Tote (mono/multi auto) -&gt; Validación pieza -&gt; Bolsa -&gt; Guía</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-amber-700" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-100 flex-shrink-0">
+<svg class="lucide lucide-package w-5 h-5" data-lucide="package" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><path d="m7.5 4.27 9 5.15"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Empaque Mono-orden Dedicado</p>
+<p class="text-[11px] text-slate-400">Tote con 1 orden -&gt; producto por producto -&gt; bolsa -&gt; guía</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-100 flex-shrink-0">
+<svg class="lucide lucide-layout-grid w-5 h-5" data-lucide="layout-grid" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Multi-Packing en Casillas / Bines</p>
+<p class="text-[11px] text-slate-400">Escaneo de bin, escaneo pieza por pieza, tipo de bolsa y guía</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-100 flex-shrink-0">
+<svg class="lucide lucide-scale w-5 h-5" data-lucide="scale" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Verificación de Check-out &amp; Pesaje</p>
+<p class="text-[11px] text-slate-400">Validación volumétrica y báscula en mesa</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+</div>
+</section>
+<!-- SECTION 8: Shipping & Salidas -->
+<section class="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm" data-module="shipping">
+<div class="bg-gersa-600 px-3.5 py-2.5 flex items-center justify-between cursor-pointer" onclick="toggleSection('sec-shipping', 'arrow-shipping')">
+<div class="flex items-center space-x-2 text-white">
+<svg class="lucide lucide-send w-5 h-5 text-sky-200" data-lucide="send" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+<h2 class="text-sm font-extrabold uppercase tracking-wide">Shipping &amp; Salidas</h2>
+<span class="ml-1 text-[11px] bg-gersa-700 px-2 py-0.5 rounded-full text-sky-100 font-bold">4</span>
+</div>
+<svg class="lucide lucide-chevron-up w-5 h-5 text-white transition-transform duration-200" data-lucide="chevron-up" fill="none" height="24" id="arrow-shipping" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m18 15-6-6-6 6"></path></svg>
+</div>
+<div class="divide-y divide-slate-100" id="sec-shipping">
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center border border-indigo-100 flex-shrink-0">
+<svg class="lucide lucide-file-text w-5 h-5" data-lucide="file-text" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Crear Envío / Carta Porte</p>
+<p class="text-[11px] text-slate-400">Generación y alta de orden de despacho oficial</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center border border-indigo-100 flex-shrink-0">
+<svg class="lucide lucide-container w-5 h-5" data-lucide="container" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z"></path><path d="M10 21.9V14L2.1 9.1"></path><path d="m10 14 11.9-6.9"></path><path d="M14 19.8v-8.1"></path><path d="M18 17.5V9.4"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Consolidación en Andén / Muelle</p>
+<p class="text-[11px] text-slate-400">Armado de tarimas maestras y precintado</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center border border-indigo-100 flex-shrink-0">
+<svg class="lucide lucide-route w-5 h-5" data-lucide="route" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Asignación &amp; Distribución de Guías por Ruta</p>
+<p class="text-[11px] text-slate-400">Asociación de Waybills de paqueterías externas</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-amber-500 text-slate-900 flex items-center justify-center border border-amber-400 font-bold flex-shrink-0">
+<svg class="lucide lucide-check-square w-5 h-5" data-lucide="check-square" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"></path><path d="m9 11 3 3L22 4"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Envío Rápido &amp; Cierre de Manifiesto</p>
+<p class="text-[11px] text-slate-400">Cierre de manifiesto de carga y salida de rampa</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+</div>
+</section>
+<!-- SECTION 9: Manufactura & VAS -->
+<section class="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm" data-module="manufactura">
+<div class="bg-gersa-600 px-3.5 py-2.5 flex items-center justify-between cursor-pointer" onclick="toggleSection('sec-manuf', 'arrow-manuf')">
+<div class="flex items-center space-x-2 text-white">
+<svg class="lucide lucide-cpu w-5 h-5 text-sky-200" data-lucide="cpu" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect height="16" rx="2" width="16" x="4" y="4"></rect><rect height="8" rx="1" width="8" x="8" y="8"></rect></svg>
+<h2 class="text-sm font-extrabold uppercase tracking-wide">Manufactura &amp; VAS</h2>
+<span class="ml-1 text-[11px] bg-gersa-700 px-2 py-0.5 rounded-full text-sky-100 font-bold">5</span>
+</div>
+<svg class="lucide lucide-chevron-up w-5 h-5 text-white transition-transform duration-200" data-lucide="chevron-up" fill="none" height="24" id="arrow-manuf" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m18 15-6-6-6 6"></path></svg>
+</div>
+<div class="divide-y divide-slate-100" id="sec-manuf">
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0">
+<svg class="lucide lucide-smartphone w-5 h-5" data-lucide="smartphone" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="20" rx="2" ry="2" width="14" x="5" y="2"></rect><path d="M12 18h.01"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Diagnóstico IMEI / Serial</p>
+<p class="text-[11px] text-slate-400">Control de celulares reparados y electrónica</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0">
+<svg class="lucide lucide-wrench w-5 h-5" data-lucide="wrench" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Asociación de Piezas y Refacciones</p>
+<p class="text-[11px] text-slate-400">Sustitución trazable (display, batería, placa)</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0">
+<svg class="lucide lucide-layers w-5 h-5" data-lucide="layers" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Órdenes de Ensamble &amp; Kitting</p>
+<p class="text-[11px] text-slate-400">Integración de kits comerciales multiproducto</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0">
+<svg class="lucide lucide-trash-2 w-5 h-5" data-lucide="trash-2" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Desensamble &amp; Segregación de Scrap</p>
+<p class="text-[11px] text-slate-400">Baja técnica de merma y reciclaje industrial</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+<a class="touch-target flex items-center justify-between px-3.5 py-3 hover:bg-slate-50 transition-colors" href="#">
+<div class="flex items-center space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center border border-amber-100 flex-shrink-0">
+<svg class="lucide lucide-badge-check w-5 h-5" data-lucide="badge-check" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-800">Control de Calidad NOM</p>
+<p class="text-[11px] text-slate-400">Certificación de conformidad regulatoria</p>
+</div>
+</div>
+<svg class="lucide lucide-chevron-right w-5 h-5 text-gersa-500" data-lucide="chevron-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m9 18 6-6-6-6"></path></svg>
+</a>
+</div>
+</section>
+<!-- SECTION 10: Problem Solver & Discrepancias -->
+</main>
+<!-- END: Warehouse Operations Modules -->
+<!-- BEGIN: Rugged Warehouse Floating / Sticky Bottom Bar -->
+<nav class="fixed bottom-0 max-w-md w-full bg-white border-t border-slate-200 px-4 py-2 z-50 flex items-center justify-around shadow-2xl" data-purpose="bottom-nav">
+<!-- Nav Item 1: Inicio -->
+<a class="flex flex-col items-center justify-center text-gersa-600 font-bold text-[11px]" href="#">
+<svg class="lucide lucide-home w-5 h-5 mb-0.5" data-lucide="home" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+<span>Módulos</span>
+</a>
+<!-- Nav Item 2: Tareas -->
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-gersa-600 font-medium text-[11px]" href="#">
+<div class="relative">
+<svg class="lucide lucide-clipboard-check w-5 h-5 mb-0.5" data-lucide="clipboard-check" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg>
+<span class="absolute -top-1 -right-2 bg-amber-500 text-slate-900 font-extrabold text-[9px] w-3.5 h-3.5 rounded-full flex items-center justify-center">3</span>
+</div>
+<span>Tareas</span>
+</a>
+<!-- Center Big Trigger: Rugged Scanner Button -->
+<div class="relative -top-5">
+<button aria-label="Abrir lector láser o cámara" class="w-14 h-14 rounded-full bg-gradient-to-tr from-gersa-700 via-gersa-600 to-sky-500 text-white flex items-center justify-center shadow-lg shadow-gersa-600/40 border-4 border-white active:scale-95 transition-transform" type="button">
+<svg class="lucide lucide-scan-barcode w-7 h-7" data-lucide="scan-barcode" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M8 7v10"></path><path d="M12 7v10"></path><path d="M17 7v10"></path></svg>
+</button>
+</div>
+<!-- Nav Item 3: Localidades -->
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-gersa-600 font-medium text-[11px]" href="#">
+<svg class="lucide lucide-map w-5 h-5 mb-0.5" data-lucide="map" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"></path><path d="M15 5.764v15"></path><path d="M9 3.236v15"></path></svg>
+<span>Racks</span>
+</a>
+<!-- Nav Item 4: Usuario / Perfil -->
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-gersa-600 font-medium text-[11px]" href="#">
+<svg class="lucide lucide-user-check w-5 h-5 mb-0.5" data-lucide="user-check" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m16 11 2 2 4-4"></path><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+<span>Operario</span>
+</a>
+</nav>
+<!-- END: Rugged Warehouse Floating / Sticky Bottom Bar -->
+</div>
+<!-- JavaScript for Interactive Accordion and Icons -->
+<script data-purpose="event-handlers">
+    // Initialize Lucide vector icons
+    lucide.createIcons();
+
+    // Toggle Collapsible Sections
+    function toggleSection(sectionId, arrowId) {
+      const section = document.getElementById(sectionId);
+      const arrow = document.getElementById(arrowId);
+      
+      if (!section || !arrow) return;
+
+      if (section.classList.contains('hidden')) {
+        section.classList.remove('hidden');
+        arrow.classList.remove('rotate-180');
+      } else {
+        section.classList.add('hidden');
+        arrow.classList.add('rotate-180');
+      }
+    }
+  </script>
+</body></html>

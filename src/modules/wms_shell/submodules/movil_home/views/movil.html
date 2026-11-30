@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>GERSA Logistics - WMS Móvil Operaciones</title>
+  
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Tailwind Configuration -->
+  <script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gersa: {
+              50: '#edf8ff',
+              100: '#d7effe',
+              500: '#008de4',
+              600: '#0072bc',
+              700: '#005b96',
+              800: '#034a7a',
+              900: '#093f66'
+            },
+            industrial: {
+              surface: '#f3f6f9',
+              dark: '#1e293b',
+              accent: '#f59e0b',
+              success: '#10b981'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom CSS for ergonomics and touch response -->
+  <style data-purpose="mobile-touch-styles">
+    .touch-target {
+      min-height: 52px;
+      -webkit-tap-highlight-color: rgba(0, 114, 188, 0.15);
+    }
+    
+    .touch-target:active {
+      transform: scale(0.985);
+      background-color: #e2e8f0;
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    
+    body {
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex justify-center items-start min-h-screen">
+
+  <!-- Mobile Device Shell Frame -->
+  <div class="w-full max-w-md bg-white min-h-screen shadow-2xl flex flex-col relative pb-20">
+
+    <!-- ======================================================== -->
+    <!-- HEADER SECTION -->
+    <!-- ======================================================== -->
+    <header class="bg-gersa-600 text-white sticky top-0 z-40 shadow-md">
+      <!-- Status & Device Info Bar -->
+      <div class="bg-gersa-800 px-4 py-1.5 flex items-center justify-between text-xs font-mono tracking-tight text-gersa-100">
+        <div class="flex items-center space-x-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-emerald-500 animate-pulse"></span>
+          <span class="font-semibold text-emerald-300">ONLINE</span>
+          <span class="text-slate-400">|</span>
+          <span class="truncate max-w-[120px] text-[11px] text-slate-200" id="terminal-label">Terminal: Zebra TC26</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <span class="bg-blue-900/60 px-2 py-0.5 rounded text-[11px] text-blue-200 font-sans font-medium">CEDIS Norte</span>
+          <i data-lucide="wifi" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <i data-lucide="battery-charging" class="w-3.5 h-3.5 text-blue-200"></i>
+        </div>
+      </div>
+
+      <!-- Main Navigation Brand Header -->
+      <div class="px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center space-x-2.5 cursor-pointer" onclick="window.location.href='/wms/desktop'">
+          <!-- Logo & Branding Icon -->
+          <div class="w-9 h-9 rounded-lg bg-white flex items-center justify-center shadow-inner">
+            <i data-lucide="package-search" class="w-5 h-5 text-gersa-600"></i>
+          </div>
+          <div>
+            <div class="flex items-baseline space-x-1.5">
+              <span class="font-black text-lg tracking-wider text-white">GERSA</span>
+              <span class="text-[11px] font-bold tracking-widest text-sky-200 uppercase">WMS S&amp;T</span>
+            </div>
+            <p class="text-[10px] text-sky-100 truncate max-w-[190px]" id="user-email-header">controlinterno2@gersalogistics.com.mx</p>
+          </div>
+        </div>
+
+        <div class="flex items-center space-x-1">
+          <button aria-label="Cambiar a Escritorio" title="Versión Escritorio" 
+                  onclick="window.location.href='/wms/desktop'" 
+                  class="p-2 rounded-lg bg-gersa-700 active:bg-gersa-800 text-sky-100 hover:text-white" type="button">
+            <i data-lucide="monitor" class="w-5 h-5"></i>
+          </button>
+          <button aria-label="Menú principal" class="p-2 rounded-lg bg-gersa-700 active:bg-gersa-800 text-sky-100 hover:text-white" type="button" onclick="showQuickToast('Consola de Operaciones Móvil lista')">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Direct LPN/Order Fast Scanner Bar -->
+      <div class="px-3.5 pb-3">
+        <div class="relative flex items-center shadow-sm">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+            <i data-lucide="barcode" class="w-5 h-5 text-gersa-600"></i>
+          </div>
+          <input class="block w-full pl-11 pr-24 py-2.5 bg-white text-slate-800 placeholder-slate-400 text-sm rounded-lg border-0 focus:ring-2 focus:ring-amber-400 focus:outline-none font-medium shadow-inner" 
+                 placeholder="Escanear Folio, Tarima LPN o SKU..." type="text" id="barcode-input"/>
+          <div class="absolute inset-y-1 right-1 flex items-center space-x-1">
+            <button class="h-full px-2.5 bg-gersa-50 text-gersa-700 rounded-md font-bold text-xs flex items-center active:bg-gersa-200" type="button" onclick="handleSearchBarcode()">
+              <i data-lucide="search" class="w-4 h-4 mr-1"></i> Ir
+            </button>
+            <button class="h-full px-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-md flex items-center justify-center active:scale-95 shadow" type="button" onclick="triggerLaserScan()">
+              <i data-lucide="scan-line" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Action Banner (Operario de Piso) -->
+    <div class="bg-gradient-to-r from-sky-50 to-indigo-50 border-b border-sky-100 px-4 py-2.5">
+      <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+        <span class="flex items-center text-gersa-700">
+          <i data-lucide="zap" class="w-4 h-4 text-amber-500 mr-1.5 fill-amber-500"></i>
+          Atajos Rápidos de Turno
+        </span>
+        <span class="text-[11px] text-slate-500" id="cedis-badge">Turno 1 | Muelle 04</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2 mt-2">
+        <button class="flex items-center justify-center p-2.5 rounded-lg bg-white border border-gersa-200 shadow-sm active:bg-blue-50 text-left" type="button" onclick="quickMobileAction('recibo')">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-gersa-600 mr-2 flex-shrink-0"></i>
+          <span class="text-xs font-bold text-slate-800 leading-tight">Nuevo Recibo</span>
+        </button>
+        <button class="flex items-center justify-center p-2.5 rounded-lg bg-white border border-gersa-200 shadow-sm active:bg-blue-50 text-left" type="button" onclick="quickMobileAction('scan')">
+          <i data-lucide="boxes" class="w-4 h-4 text-gersa-600 mr-2 flex-shrink-0"></i>
+          <span class="text-xs font-bold text-slate-800 leading-tight">Escanear Tarima</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- WAREHOUSE OPERATIONS MODULES (ACORDEONES DE 2 NIVELES) -->
+    <!-- ======================================================== -->
+    <main class="flex-1 px-3 py-3 space-y-3" id="accordion-container">
+      <div class="p-8 text-center text-xs text-slate-400">
+        Cargando operaciones móviles de almacén...
+      </div>
+    </main>
+
+    <!-- ======================================================== -->
+    <!-- FLOATING BOTTOM BAR -->
+    <!-- ======================================================== -->
+    <nav class="fixed bottom-0 max-w-md w-full bg-white border-t border-slate-200 px-4 py-2 z-50 flex items-center justify-around shadow-2xl">
+      <a class="flex flex-col items-center justify-center text-gersa-600 font-bold text-[11px]" href="/wms/movil">
+        <i data-lucide="home" class="w-5 h-5 mb-0.5"></i>
+        <span>Módulos</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-slate-500 hover:text-gersa-600 font-medium text-[11px]" href="javascript:void(0)" onclick="showQuickToast('3 Tareas de Surtido y Validación pendientes')">
+        <div class="relative">
+          <i data-lucide="clipboard-check" class="w-5 h-5 mb-0.5"></i>
+          <span class="absolute -top-1 -right-2 bg-amber-500 text-slate-950 font-extrabold text-[9px] w-3.5 h-3.5 rounded-full flex items-center justify-center">3</span>
+        </div>
+        <span>Tareas</span>
+      </a>
+      <!-- Center Big Trigger: Rugged Scanner Button -->
+      <div class="relative -top-5">
+        <button aria-label="Abrir lector láser o cámara" onclick="triggerLaserScan()"
+                class="w-14 h-14 rounded-full bg-gradient-to-tr from-gersa-700 via-gersa-600 to-sky-500 text-white flex items-center justify-center shadow-lg shadow-gersa-600/40 border-4 border-white active:scale-95 transition-transform" type="button">
+          <i data-lucide="scan-barcode" class="w-7 h-7"></i>
+        </button>
+      </div>
+      <a class="flex flex-col items-center justify-center text-slate-500 hover:text-gersa-600 font-medium text-[11px]" href="javascript:void(0)" onclick="showQuickToast('Topología de Racks en CEDIS Norte: 12 Pasillos')">
+        <i data-lucide="map" class="w-5 h-5 mb-0.5"></i>
+        <span>Racks</span>
+      </a>
+      <a class="flex flex-col items-center justify-center text-slate-500 hover:text-gersa-600 font-medium text-[11px]" href="javascript:void(0)" onclick="showQuickToast('Operario: controlinterno2@gersalogistics.com.mx')">
+        <i data-lucide="user-check" class="w-5 h-5 mb-0.5"></i>
+        <span>Operario</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL BLOQUEANTE DE ACCESO DENEGADO (CAPA 2 DE PERMISOS) -->
+  <!-- ======================================================== -->
+  <div id="mobile-denied-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="relative w-full max-w-xs bg-white rounded-2xl shadow-2xl border border-rose-200 overflow-hidden transform transition-all animate-in fade-in zoom-in-95 duration-150">
+      <div class="px-5 py-3.5 bg-gradient-to-r from-rose-900 to-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="shield-alert" class="w-5 h-5 text-rose-400"></i>
+          <span class="text-xs font-bold uppercase tracking-wider">Restricción de Perfil</span>
+        </div>
+        <button onclick="closeMobileDeniedModal()" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 flex flex-col items-center text-center">
+        <div class="w-12 h-12 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 mb-3 shadow-inner">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-sm font-black text-slate-900 mb-1" id="mob-modal-title">
+          Acceso Denegado
+        </h3>
+        <p class="text-xs text-slate-600 leading-relaxed font-medium mb-4">
+          Acceso denegado: No cuentas con permisos para este módulo. Consulta a tu administrador.
+        </p>
+        <button onclick="closeMobileDeniedModal()" class="w-full py-2.5 rounded-lg bg-slate-900 text-white font-bold text-xs shadow-md active:bg-slate-800">
+          Entendido / Regresar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript for Interactive Accordion and Dynamic Data -->
+  <script data-purpose="event-handlers">
+    let mobileModules = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadMobileData();
+    });
+
+    async function loadMobileData() {
+      try {
+        const response = await fetch('/wms/movil/api/menu');
+        const data = await response.json();
+        
+        if (data.success && Array.isArray(data.modules)) {
+          mobileModules = data.modules;
+          if (data.user) {
+            document.getElementById('user-email-header').textContent = data.user.email;
+            document.getElementById('cedis-badge').textContent = data.user.cedis || 'Turno 1 | Muelle 04';
+            document.getElementById('terminal-label').textContent = `Terminal: ${data.user.terminal || 'Zebra TC26'}`;
+          }
+          renderAccordions();
+        }
+      } catch (err) {
+        console.error('Error cargando menú móvil:', err);
+      }
+    }
+
+    function renderAccordions() {
+      const container = document.getElementById('accordion-container');
+      if (!container) return;
+
+      // Nivel 1: Categorías
+      const categories = mobileModules.filter(m => m.nivel === 1);
+      
+      container.innerHTML = categories.map((cat, idx) => {
+        // Nivel 2: Opciones de esta categoría
+        const children = mobileModules.filter(m => m.parent_id === cat.modulo_id);
+        const sectionId = `sec-cat-${idx}`;
+        const arrowId = `arrow-cat-${idx}`;
+        const count = children.length;
+        const tagHtml = cat.badgeTag ? `<span class="ml-1 text-[9px] bg-amber-500 text-slate-950 px-2 py-0.5 rounded font-black tracking-wide">${cat.badgeTag}</span>` : '';
+
+        const childrenHtml = children.map(opt => {
+          const isHighlight = opt.highlight;
+          const bgClass = isHighlight ? 'bg-amber-50 hover:bg-amber-100 border-l-4 border-amber-400' : 'hover:bg-slate-50';
+          const iconBg = isHighlight ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-sky-50 text-gersa-600 border-sky-100';
+          const badgePill = opt.badgeTag ? `<span class="bg-amber-500 text-slate-950 font-black text-[9px] px-1.5 py-0.5 rounded tracking-wide">${opt.badgeTag}</span>` : '';
+          const lockBadge = !opt.tiene_permiso ? `<span class="bg-rose-600 text-white font-black text-[9px] px-1.5 py-0.5 rounded tracking-wide">BLOQUEADO</span>` : '';
+
+          return `
+            <a class="touch-target flex items-center justify-between px-3.5 py-3 transition-colors ${bgClass} cursor-pointer"
+               onclick="handleMobileOptionClick('${opt.codigo}')">
+              <div class="flex items-center space-x-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center border flex-shrink-0 ${iconBg}">
+                  <i data-lucide="${opt.icono || 'package'}" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0 pr-2">
+                  <div class="flex items-center space-x-1.5 flex-wrap">
+                    <p class="text-sm font-bold text-slate-800 truncate">${opt.nombre}</p>
+                    ${badgePill}
+                    ${lockBadge}
+                  </div>
+                  <p class="text-[11px] text-slate-400 truncate mt-0.5">${opt.descripcion || 'Operación WMS'}</p>
+                </div>
+              </div>
+              <i data-lucide="${opt.tiene_permiso ? 'chevron-right' : 'lock'}" class="w-5 h-5 ${opt.tiene_permiso ? 'text-gersa-500' : 'text-rose-500'} flex-shrink-0"></i>
+            </a>
+          `;
+        }).join('');
+
+        return `
+          <section class="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-sm">
+            <div class="bg-gersa-600 px-3.5 py-2.5 flex items-center justify-between cursor-pointer" 
+                 onclick="toggleSection('${sectionId}', '${arrowId}')">
+              <div class="flex items-center space-x-2 text-white">
+                <i data-lucide="${cat.icono || 'inbox'}" class="w-5 h-5 text-sky-200"></i>
+                <h2 class="text-sm font-extrabold uppercase tracking-wide">${cat.nombre}</h2>
+                <span class="ml-1 text-[11px] bg-gersa-700 px-2 py-0.5 rounded-full text-sky-100 font-bold">${count}</span>
+                ${tagHtml}
+              </div>
+              <i data-lucide="chevron-up" class="w-5 h-5 text-white transition-transform duration-200" id="${arrowId}"></i>
+            </div>
+            <div class="divide-y divide-slate-100" id="${sectionId}">
+              ${childrenHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      // Inicializar iconos de Lucide tras renderizar
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    // Toggle Collapsible Sections
+    function toggleSection(sectionId, arrowId) {
+      const section = document.getElementById(sectionId);
+      const arrow = document.getElementById(arrowId);
+      
+      if (!section || !arrow) return;
+
+      if (section.classList.contains('hidden')) {
+        section.classList.remove('hidden');
+        arrow.classList.remove('rotate-180');
+      } else {
+        section.classList.add('hidden');
+        arrow.classList.add('rotate-180');
+      }
+    }
+
+    function handleMobileOptionClick(codigo) {
+      const option = mobileModules.find(m => m.codigo === codigo);
+      if (!option) return;
+
+      // Capa 2: Validación de permisos
+      if (!option.tiene_permiso) {
+        showMobileDeniedModal(option.nombre);
+        return;
+      }
+
+      showQuickToast(`Iniciando: ${option.nombre}`);
+    }
+
+    function showMobileDeniedModal(nombre) {
+      const modal = document.getElementById('mobile-denied-modal');
+      const title = document.getElementById('mob-modal-title');
+      title.textContent = `Acceso Denegado: ${nombre}`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeMobileDeniedModal() {
+      const modal = document.getElementById('mobile-denied-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function triggerLaserScan() {
+      showQuickToast('Lector láser Zebra SE4710 activado...');
+    }
+
+    function handleSearchBarcode() {
+      const input = document.getElementById('barcode-input');
+      if (!input || !input.value.trim()) {
+        showQuickToast('Ingresa o escanea un código');
+        return;
+      }
+      showQuickToast(`Buscando: ${input.value.trim()}`);
+      input.value = '';
+    }
+
+    function quickMobileAction(type) {
+      if (type === 'recibo') showQuickToast('Abriendo Asistente de Nuevo Recibo');
+      if (type === 'scan') triggerLaserScan();
+    }
+
+    function showQuickToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-[90] bg-slate-900 text-amber-400 font-mono text-xs px-4 py-2 rounded-lg shadow-xl border border-slate-700 flex items-center space-x-2';
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2500);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="web_dashboard" name="shell-type"/>
+  <title>GERSA Logistics Console - WMS SaaS</title>
+  
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <style>
+    @layer base {
+      html, body { margin:0; padding:0; }
+      body { overscroll-behavior:none; }
+      main > :first-child { margin-top:0 !important; }
+      main > :last-child { margin-bottom:0 !important; }
+    }
+    ::-webkit-scrollbar { display:none; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            surface: "#f4f6f9",
+            background: "#f4f6f9",
+            "surface-container-lowest": "#ffffff"
+          },
+          fontFamily: {
+            headline: ["Plus Jakarta Sans", "sans-serif"],
+            body: ["Inter", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#f4f6fa] font-['Inter'] text-slate-800 antialiased selection:bg-amber-400 selection:text-slate-900">
+
+  <!-- ======================================================== -->
+  <!-- BARRA LATERAL (RETRO INDUSTRIAL ASIDE) -->
+  <!-- ======================================================== -->
+  <aside class="fixed left-0 top-0 h-full w-72 z-50 flex flex-col justify-between select-none shadow-2xl" 
+         style="background: linear-gradient(rgb(22, 27, 34) 0%, rgb(18, 22, 28) 100%); border-right: 1px solid rgb(40, 49, 62);">
+    <div class="flex flex-col">
+      <!-- Retro Industrial Header -->
+      <div class="h-16 px-4 flex items-center justify-between border-b" 
+           style="border-color: #242c38; background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%);">
+        <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateToRoot()">
+          <div class="w-9 h-9 rounded flex items-center justify-center shadow-inner relative overflow-hidden border" 
+               style="background: #1f2733; border-color: #3b4759;">
+            <span class="material-symbols-outlined text-[20px] text-amber-400">warehouse</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none"></div>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1.5">
+              <span class="font-bold tracking-widest text-[14px] leading-none text-slate-100 font-['Plus_Jakarta_Sans']">GERSA</span>
+              <span class="text-[9px] font-mono px-1 py-0.2 rounded font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/30">WMS</span>
+            </div>
+            <span class="text-[10px] tracking-wider uppercase font-mono text-slate-400 font-medium mt-0.5">Logistics Console</span>
+          </div>
+        </div>
+        <button class="p-1.5 rounded transition-colors text-slate-400 hover:text-slate-100 hover:bg-[#202734] border border-transparent hover:border-[#333d4e]" title="Modo Móvil" onclick="window.location.href='/wms/movil'" type="button">
+          <span class="material-symbols-outlined text-[18px]">smartphone</span>
+        </button>
+      </div>
+
+      <!-- Vintage Stamped Brass / Metal Location Plate -->
+      <div class="px-3.5 py-2.5">
+        <div class="flex items-center justify-between px-2.5 py-1.5 rounded shadow-inner border text-[11px] font-mono tracking-tight" 
+             style="background: #1b212a; border-color: #2b3543;">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full shrink-0 animate-pulse" style="background: #f59e0b; box-shadow: 0 0 6px #f59e0b;"></span>
+            <span class="truncate text-slate-300 font-semibold tracking-wide uppercase text-[10px]" id="sede-label">Sede México Central</span>
+          </div>
+          <span class="text-[9px] font-bold text-slate-500 uppercase shrink-0" id="sede-div">DIV-01</span>
+        </div>
+      </div>
+
+      <!-- Navigation Link Items with Industrial Control Styling (Dinámico) -->
+      <nav id="sidebar-nav" class="flex flex-col gap-1 px-2.5 py-1 max-h-[calc(100vh-230px)] overflow-y-auto">
+        <div class="p-4 text-center text-xs text-slate-500">Cargando módulos...</div>
+      </nav>
+    </div>
+
+    <!-- Retro Console Readout Terminal Footer -->
+    <div class="p-3.5 border-t flex flex-col gap-2" style="border-color: #242c38; background: #13171e;">
+      <div class="flex items-center justify-between text-[11px] font-mono">
+        <span class="text-slate-400 font-medium uppercase tracking-wider text-[10px]">TERM-ST-740</span>
+        <span class="flex items-center gap-1.5 font-bold text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" style="box-shadow: 0 0 5px #10b981;"></span>
+          ONLINE
+        </span>
+      </div>
+      <div class="flex items-center justify-between text-[11px] font-mono px-2 py-1 rounded border" style="background: #191f28; border-color: #28323f;">
+        <span class="text-slate-400 text-[10px]">HONEYWELL</span>
+        <span class="text-amber-400 font-semibold text-[10px]">CK65 • REV 4</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================== -->
+  <!-- CONTENIDO PRINCIPAL ESCRITORIO -->
+  <!-- ======================================================== -->
+  <div class="pl-72">
+    <!-- Top Header Bar -->
+    <header class="fixed top-0 left-72 right-0 h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm z-40 flex items-center justify-between px-8">
+      <div class="flex items-center gap-4 flex-1 max-w-xl">
+        <div class="flex items-center w-full bg-slate-100/90 hover:bg-slate-100 border border-slate-200/80 rounded-xl px-3.5 py-1.5 shadow-inner transition-all focus-within:ring-2 focus-within:ring-blue-600/30 focus-within:border-blue-600 focus-within:bg-white">
+          <select class="bg-transparent text-xs font-semibold text-slate-700 pr-2 outline-none cursor-pointer">
+            <option>Todos los campos</option>
+            <option>SKU / Código</option>
+            <option>Tarima / Lote</option>
+            <option>Orden Recibo</option>
+            <option>Guía de Embarque</option>
+          </select>
+          <div class="h-4 w-[1px] bg-slate-300 mx-2.5"></div>
+          <span class="material-symbols-outlined text-slate-400 text-[18px] mr-1.5">search</span>
+          <input class="w-full bg-transparent text-xs text-slate-900 placeholder:text-slate-400 outline-none font-medium" 
+                 placeholder="Buscar o escanear código de barras..." type="text"/>
+          <kbd class="text-[10px] font-mono font-bold bg-white border border-slate-200/90 px-1.5 py-0.5 rounded text-slate-600 shadow-xs">Ctrl+K</kbd>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <div class="flex items-center gap-2">
+          <button class="flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-700 rounded-lg transition-colors text-xs font-semibold" 
+                  onclick="window.location.href='/wms/movil'" title="Modo Terminal de Radiofrecuencia" type="button">
+            <span class="material-symbols-outlined text-[16px] text-blue-600">devices</span>
+            <span>Terminal Móvil</span>
+          </button>
+          
+          <button class="relative p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors border border-transparent hover:border-slate-200" title="Alertas de Operación" type="button">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-600 ring-2 ring-white"></span>
+          </button>
+          
+          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 cursor-pointer transition-colors">
+            <span class="material-symbols-outlined text-[18px] text-slate-600">language</span>
+            <span class="text-xs text-slate-800 font-bold">ESP</span>
+            <span class="material-symbols-outlined text-[16px] text-slate-400">expand_more</span>
+          </div>
+        </div>
+
+        <div class="h-7 w-[1px] bg-slate-200"></div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex flex-col text-right">
+            <span class="text-xs font-bold text-slate-900 truncate max-w-[210px]" id="user-email">controlinterno2@gersalogistics.com.mx</span>
+            <span class="text-[11px] font-semibold text-blue-700" id="user-role">Coordinador de Auditoría</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-slate-800 text-amber-400 font-bold flex items-center justify-center ring-2 ring-slate-200 shadow-sm text-xs font-mono">
+            CA
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative pt-20 w-full px-8 pb-12 bg-[#f4f6fa] min-h-screen">
+      <div class="flex flex-col w-full max-w-[1600px] mx-auto space-y-6">
+
+        <!-- Operational Header with Essential KPIs -->
+        <section class="relative overflow-hidden rounded-2xl bg-white border border-slate-200/90 shadow-sm">
+          <div class="p-5 md:px-7 md:py-5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs">
+                    <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    ACTIVO
+                  </span>
+                  <span class="text-xs font-mono font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200" id="demo-badge">EMP-SANDBOX-01</span>
+                  <span class="text-xs font-medium text-slate-500 flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[15px] text-amber-500">schedule</span>
+                    Turno Matutino • Bahía A-F
+                  </span>
+                </div>
+                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight font-['Plus_Jakarta_Sans']" id="main-view-title">
+                  Centro de Operaciones WMS
+                </h1>
+                <p class="text-xs font-medium text-slate-500" id="main-view-subtitle">
+                  Stock & Trace Online • Portal Principal de Control de Almacén y Gestión Logística
+                </p>
+              </div>
+
+              <!-- Quick Action Triggers -->
+              <div class="flex flex-wrap items-center gap-2.5 self-start lg:self-center">
+                <button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-all shadow-sm active:scale-95" type="button" onclick="quickAction('scan')">
+                  <span class="material-symbols-outlined text-[17px] text-amber-400">qr_code_scanner</span>
+                  <span>Escanear Tarima</span>
+                </button>
+                <button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs border border-slate-300 shadow-sm transition-all active:scale-95" type="button" onclick="quickAction('report')">
+                  <span class="material-symbols-outlined text-[17px] text-blue-600">download</span>
+                  <span>Reporte de Turno</span>
+                </button>
+                <button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm shadow-blue-600/20 transition-all active:scale-95" type="button" onclick="quickAction('new')">
+                  <span class="material-symbols-outlined text-[17px]">add_circle</span>
+                  <span>Nueva Entrada</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Essential KPI Ribbon -->
+          <div class="border-t border-slate-200/80 bg-slate-50/80 px-6 py-3.5">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/70">
+              <div class="flex items-center gap-3 pt-2 sm:pt-0">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200/80 flex items-center justify-center text-indigo-600 shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">category</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">SKUs Activos</span>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-xl font-black text-slate-900 font-['Plus_Jakarta_Sans'] tabular-nums">24,850</span>
+                    <span class="text-[11px] font-semibold text-emerald-600 flex items-center">
+                      <span class="material-symbols-outlined text-[13px]">arrow_upward</span>320
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 pt-2 sm:pt-0 sm:pl-6">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200/80 flex items-center justify-center text-blue-600 shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">move_to_inbox</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Recibos Hoy</span>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-xl font-black text-slate-900 font-['Plus_Jakarta_Sans'] tabular-nums">42</span>
+                    <span class="text-[11px] font-bold text-blue-700 bg-blue-50 px-1 rounded">18 procesados</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 pt-2 sm:pt-0 sm:pl-6">
+                <div class="w-10 h-10 rounded-xl bg-orange-50 border border-orange-200/80 flex items-center justify-center text-orange-600 shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">local_shipping</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Despachos</span>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-xl font-black text-slate-900 font-['Plus_Jakarta_Sans'] tabular-nums">128</span>
+                    <span class="text-[11px] font-bold text-orange-700 bg-orange-50 px-1 rounded">14 andenes</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 pt-2 sm:pt-0 sm:pl-6">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-emerald-600 shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">verified</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Exactitud ERI</span>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-xl font-black text-emerald-700 font-['Plus_Jakarta_Sans'] tabular-nums">99.1%</span>
+                    <span class="text-[11px] font-semibold text-slate-500">Tol. ±0.5%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 pt-2 sm:pt-0 sm:pl-6">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-amber-600 shrink-0">
+                  <span class="material-symbols-outlined text-[20px]">warehouse</span>
+                </div>
+                <div class="min-w-0">
+                  <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Ocupación</span>
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-xl font-black text-slate-900 font-['Plus_Jakarta_Sans'] tabular-nums">87.4%</span>
+                    <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-1 rounded">Óptimo</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Breadcrumbs bar (visible when navigating in nested submodules) -->
+        <div id="breadcrumbs-container" class="hidden flex items-center justify-between bg-white px-5 py-2.5 rounded-xl border border-slate-200/90 shadow-xs">
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-600" id="breadcrumbs-list">
+            <!-- Dynamic breadcrumbs -->
+          </div>
+          <button class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all" onclick="navigateToRoot()">
+            <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+            <span>Volver a Inicio</span>
+          </button>
+        </div>
+
+        <!-- MAIN HERO: Operational Modules Grid (Dinámico) -->
+        <section>
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-2.5">
+              <div class="h-3 w-3 rounded-full bg-blue-600 shadow-sm shadow-blue-500/50"></div>
+              <h2 class="text-xl font-extrabold text-slate-900 tracking-tight font-['Plus_Jakarta_Sans']" id="section-grid-title">Módulos de Gestión WMS</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-200/90 text-slate-800 text-xs font-extrabold" id="active-modules-count">...</span>
+            </div>
+            <span class="text-xs font-semibold text-slate-500 hidden sm:inline-block" id="header-auth-badge">Acceso autorizado: Coordinador de Auditoría</span>
+          </div>
+
+          <!-- Modules Grid Container -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="modules-grid">
+            <!-- Dynamic cards injected by JS -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL BLOQUEANTE DE ACCESO DENEGADO (CAPA 2 DE PERMISOS) -->
+  <!-- ======================================================== -->
+  <div id="access-denied-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm transition-all duration-200">
+    <div class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-rose-200 overflow-hidden transform transition-all animate-in fade-in zoom-in-95 duration-150">
+      
+      <!-- Retro Industrial Warning Header -->
+      <div class="px-6 py-4 bg-gradient-to-r from-rose-900 via-rose-800 to-slate-900 text-white flex items-center justify-between border-b border-rose-950">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-rose-300">
+            <span class="material-symbols-outlined text-[20px]">lock</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xs font-mono font-bold tracking-widest text-rose-300 uppercase">Seguridad SaaS • Capa 2</span>
+            <span class="text-sm font-extrabold font-['Plus_Jakarta_Sans']">Control de Autorización</span>
+          </div>
+        </div>
+        <button onclick="closeAccessDeniedModal()" class="text-slate-400 hover:text-white transition-colors p-1 rounded-md hover:bg-white/10">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 flex flex-col items-center text-center">
+        <div class="w-16 h-16 rounded-2xl bg-rose-50 border-2 border-rose-100 flex items-center justify-center text-rose-600 mb-4 shadow-inner">
+          <span class="material-symbols-outlined text-[36px]">shield_lock</span>
+        </div>
+
+        <h3 class="text-lg font-bold text-slate-900 font-['Plus_Jakarta_Sans'] mb-2" id="modal-module-title">
+          Acceso Denegado
+        </h3>
+        
+        <p class="text-xs text-slate-600 leading-relaxed font-medium mb-5 px-3">
+          Acceso denegado: No cuentas con permisos para este módulo. Consulta a tu administrador.
+        </p>
+
+        <!-- Stamped Details Plate -->
+        <div class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-left font-mono text-[11px] space-y-1 mb-5">
+          <div class="flex justify-between">
+            <span class="text-slate-400 uppercase">Módulo Solicitado:</span>
+            <span class="font-bold text-slate-800" id="modal-module-code">desk_cobranza</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400 uppercase">Perfil Actual:</span>
+            <span class="font-bold text-blue-700">Coordinador de Auditoría</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400 uppercase">Organización:</span>
+            <span class="font-bold text-slate-800">EMP-SANDBOX-01</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400 uppercase">Política RLS:</span>
+            <span class="font-bold text-rose-600">puede_ver = false</span>
+          </div>
+        </div>
+
+        <button onclick="closeAccessDeniedModal()" 
+                class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-md active:scale-98 transition-all">
+          Entendido / Volver al Panel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- JAVASCRIPT DINÁMICO CLIENTE -->
+  <!-- ======================================================== -->
+  <script>
+    let appState = {
+      modules: [],
+      currentParentId: null,
+      history: []
+    };
+
+    // Inicializar carga de datos
+    document.addEventListener('DOMContentLoaded', async () => {
+      setupShortcuts();
+      await loadMenuData();
+    });
+
+    async function loadMenuData() {
+      try {
+        const response = await fetch('/wms/desktop/api/menu');
+        const data = await response.json();
+        
+        if (data.success && Array.isArray(data.modules)) {
+          appState.modules = data.modules;
+          if (data.user) {
+            document.getElementById('user-email').textContent = data.user.email;
+            document.getElementById('user-role').textContent = data.user.rol;
+            document.getElementById('demo-badge').textContent = data.user.codigoCliente;
+            document.getElementById('header-auth-badge').textContent = `Acceso autorizado: ${data.user.rol}`;
+            document.getElementById('sede-label').textContent = data.user.sede || 'Sede México Central';
+          }
+          renderSidebar();
+          renderModulesGrid();
+        }
+      } catch (err) {
+        console.error('Error al cargar menú WMS:', err);
+      }
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      if (!nav) return;
+
+      // Filtrar nivel 1 para el menú lateral
+      const level1Modules = appState.modules.filter(m => m.nivel === 1);
+      
+      nav.innerHTML = level1Modules.map((m, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const isCurrent = appState.currentParentId === m.modulo_id;
+        const activeClass = isCurrent 
+          ? 'background: #232c3b; color: #fbbf24; border-left: 3px solid #f59e0b; box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 2px 4px rgba(0,0,0,0.3);' 
+          : 'border-l-2 border-transparent hover:border-slate-500';
+
+        const textClass = isCurrent ? 'text-amber-400 font-semibold' : 'text-slate-300 hover:text-white hover:bg-[#1e2532]';
+        const numBadge = isCurrent 
+          ? `<span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">${num}</span>`
+          : `<span class="text-[10px] font-mono text-slate-500 group-hover:text-slate-400">${num}</span>`;
+
+        return `
+          <a href="javascript:void(0)" 
+             onclick="handleModuleClick('${m.codigo}')" 
+             class="flex items-center justify-between px-3 py-2 rounded text-[13px] transition-all group ${textClass}" 
+             style="${activeClass}">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[19px] ${isCurrent ? 'text-amber-400' : 'text-slate-400 group-hover:text-amber-400 transition-colors'}">
+                ${m.icono || 'inventory_2'}
+              </span>
+              <span class="tracking-tight font-medium">${m.nombre}</span>
+            </div>
+            ${numBadge}
+          </a>
+        `;
+      }).join('');
+    }
+
+    function renderModulesGrid() {
+      const container = document.getElementById('modules-grid');
+      const countBadge = document.getElementById('active-modules-count');
+      const title = document.getElementById('section-grid-title');
+      const breadcrumbs = document.getElementById('breadcrumbs-container');
+      const breadcrumbsList = document.getElementById('breadcrumbs-list');
+
+      if (!container) return;
+
+      // Determinar qué módulos mostrar según el nodo actual
+      let visibleModules = [];
+      if (!appState.currentParentId) {
+        // Nivel raíz (módulos principales)
+        visibleModules = appState.modules.filter(m => m.nivel === 1);
+        title.textContent = 'Módulos de Gestión WMS';
+        countBadge.textContent = `${visibleModules.length} Módulos Operativos`;
+        breadcrumbs.classList.add('hidden');
+      } else {
+        // Submódulos del padre actual
+        visibleModules = appState.modules.filter(m => m.parent_id === appState.currentParentId);
+        const parentModule = appState.modules.find(m => m.modulo_id === appState.currentParentId);
+        
+        title.textContent = `Submódulos: ${parentModule?.nombre || 'Gestión'}`;
+        countBadge.textContent = `${visibleModules.length} Submódulos`;
+        breadcrumbs.classList.remove('hidden');
+
+        breadcrumbsList.innerHTML = `
+          <span class="text-slate-400 cursor-pointer hover:text-slate-900" onclick="navigateToRoot()">Centro de Operaciones</span>
+          <span class="material-symbols-outlined text-[14px] text-slate-400">chevron_right</span>
+          <span class="text-blue-700 font-bold">${parentModule?.nombre || 'Módulo'}</span>
+        `;
+      }
+
+      if (visibleModules.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-12 text-center bg-white rounded-2xl border border-slate-200">
+            <span class="material-symbols-outlined text-4xl text-slate-400 mb-2">dashboard_customize</span>
+            <p class="text-sm font-bold text-slate-700">Este módulo opera como vista directa o terminal.</p>
+            <p class="text-xs text-slate-400 mt-1">No contiene árboles de submódulos anidados configurados.</p>
+            <button onclick="navigateToRoot()" class="mt-4 px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800">
+              Regresar a Módulos Principales
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = visibleModules.map(m => {
+        const meta = m.meta || {};
+        const gradient = meta.gradient || 'linear-gradient(145deg, #bae6fd 0%, #0284c7 55%, #1e40af 100%)';
+        const shadow = meta.shadow || '0 10px 25px -4px rgba(2, 132, 199, 0.45)';
+        const badgeText = meta.badge || (m.tiene_permiso ? 'En línea' : 'Restringido');
+        const badgeColor = m.tiene_permiso ? (meta.badgeColor || 'emerald') : 'rose';
+        const statLabel = meta.statLabel || 'Estatus de registro';
+        const statValue = meta.statValue || (m.tiene_permiso ? 'Operación activa' : 'Requiere autorización');
+        
+        // Bloqueo visual sutil si no tiene permiso
+        const lockIndicator = !m.tiene_permiso 
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+               <span class="material-symbols-outlined text-[13px]">lock</span> Bloqueado
+             </span>`
+          : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-${badgeColor}-50 border border-${badgeColor}-200 text-${badgeColor}-700 text-xs font-bold">
+               <span class="h-2 w-2 rounded-full bg-${badgeColor}-500 ${badgeColor === 'emerald' ? 'animate-pulse' : ''}"></span>
+               ${badgeText}
+             </span>`;
+
+        return `
+          <a class="group relative flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 cursor-pointer"
+             onclick="handleModuleClick('${m.codigo}')">
+            <div>
+              <div class="flex items-start justify-between mb-5">
+                <!-- Stylized Dimensional Icon Container -->
+                <div class="relative w-16 h-16 rounded-2xl flex items-center justify-center p-3 transition-transform group-hover:scale-105" 
+                     style="background: ${gradient}; box-shadow: ${shadow}, inset 0 2px 3px rgba(255, 255, 255, 0.8), inset 0 -2px 4px rgba(0, 0, 0, 0.25);">
+                  <div class="absolute inset-0 rounded-2xl bg-gradient-to-tr from-white/30 via-transparent to-transparent pointer-events-none"></div>
+                  <div class="relative flex items-center justify-center text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]">
+                    <span class="material-symbols-outlined text-[36px]">${m.icono || 'inventory_2'}</span>
+                  </div>
+                  ${!m.tiene_permiso ? `
+                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-rose-600 border-2 border-white shadow-xs flex items-center justify-center text-white">
+                      <span class="material-symbols-outlined text-[11px] font-bold">lock</span>
+                    </span>` : ''}
+                </div>
+                ${lockIndicator}
+              </div>
+
+              <h3 class="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors font-['Plus_Jakarta_Sans']">
+                ${m.nombre}
+              </h3>
+              <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+                ${m.descripcion || 'Gestión operativa, control y trazabilidad en almacén.'}
+              </p>
+            </div>
+
+            <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <span class="block text-[10px] uppercase font-bold text-slate-400">${statLabel}</span>
+                <span class="text-xs font-extrabold ${m.tiene_permiso ? 'text-slate-900' : 'text-rose-600'}">${statValue}</span>
+              </div>
+              <div class="h-8 w-8 rounded-full ${m.tiene_permiso ? 'bg-blue-50 group-hover:bg-blue-600 text-blue-600 group-hover:text-white' : 'bg-rose-50 text-rose-600'} flex items-center justify-center transition-all shadow-xs">
+                <span class="material-symbols-outlined text-[18px] group-hover:translate-x-0.5 transition-transform">
+                  ${m.tiene_permiso ? 'arrow_forward' : 'lock'}
+                </span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    // Navegación por árboles y validación de Capa 2
+    function handleModuleClick(codigo) {
+      const module = appState.modules.find(m => m.codigo === codigo);
+      if (!module) return;
+
+      // CAPA 2 DE PERMISOS: Si no tiene permiso, disparar modal bloqueante
+      if (!module.tiene_permiso) {
+        showAccessDeniedModal(module);
+        return;
+      }
+
+      // Comprobar si tiene submódulos (hijos cuyo parent_id sea este module.modulo_id)
+      const children = appState.modules.filter(m => m.parent_id === module.modulo_id);
+      if (children.length > 0) {
+        // Navegar dentro del árbol anidado sin recargar
+        appState.currentParentId = module.modulo_id;
+        renderSidebar();
+        renderModulesGrid();
+      } else {
+        // Es un módulo hoja con ruta
+        if (module.ruta_ui) {
+          console.log(`Navegando a ruta operativa: ${module.ruta_ui}`);
+          // Si tiene interfaz conectada se puede redirigir; por ahora notificamos
+          showToast(`Abriendo ${module.nombre} (${module.ruta_ui})`);
+        }
+      }
+    }
+
+    function navigateToRoot() {
+      appState.currentParentId = null;
+      renderSidebar();
+      renderModulesGrid();
+    }
+
+    // Modal de Bloqueo Capa 2
+    function showAccessDeniedModal(module) {
+      const modal = document.getElementById('access-denied-modal');
+      const title = document.getElementById('modal-module-title');
+      const code = document.getElementById('modal-module-code');
+
+      title.textContent = `Acceso Denegado: ${module.nombre}`;
+      code.textContent = module.codigo;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAccessDeniedModal() {
+      const modal = document.getElementById('access-denied-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Cerrar con Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAccessDeniedModal();
+      }
+    });
+
+    function setupShortcuts() {
+      const searchInput = document.querySelector('header input[type="text"]');
+      if (searchInput) {
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            searchInput.focus();
+            searchInput.select();
+          }
+        });
+      }
+    }
+
+    function quickAction(type) {
+      if (type === 'scan') showToast('Lector láser Honeywell activado');
+      if (type === 'report') showToast('Descargando reporte de turno actual...');
+      if (type === 'new') showToast('Abriendo formulario de nueva recepción ASN');
+    }
+
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'fixed bottom-6 right-6 z-50 bg-slate-900 text-amber-400 font-mono text-xs px-4 py-2.5 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2';
+      toast.innerHTML = `<span class="material-symbols-outlined text-[16px]">info</span><span>${msg}</span>`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+  </script>
+</body>
+</html>

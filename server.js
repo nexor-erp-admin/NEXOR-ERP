@@ -28,6 +28,7 @@ app.get('/', (req, res) => {
 // ========================================================
 // app.use('/api/super-admin', require('./src/modules/super_admin/routes'));
 // app.use('/api/inventario', require('./src/modules/inventario_base/routes'));
+app.use('/wms', require('./src/modules/wms_shell'));
 
 app.listen(PORT, () => {
     console.log(`[NEXOR WMS] Servidor corriendo en puerto ${PORT} | Entorno: ${process.env.NODE_ENV || 'sandbox'}`);
