@@ -1,0 +1,5 @@
+node_modules/
+.env
+.env.sandbox
+.env.production
+.DS_Store
